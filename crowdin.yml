@@ -1,3 +1,0 @@
-files:
-  - source: /LiteGram/i18n/locales/en.json
-    translation: /LiteGram/i18n/locales/%two_letters_code%.json
