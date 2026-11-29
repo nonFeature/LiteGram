@@ -2,7 +2,7 @@ from typing import Any
 
 from ui.settings import Divider, Header, Text
 
-from LiteGram.data.constants import GITHUB_URL, Keys
+from LiteGram.data.constants import CHANNEL_URL, FORUM_URL, GITHUB_URL, Keys
 from LiteGram.i18n.i18n import t
 from LiteGram.main import LiteGramPlugin
 from LiteGram.utils.dex_utils import dex_bridge
@@ -46,7 +46,7 @@ def _on_hide_ai_button_toggle(val: bool) -> None:
 
 
 def _chat_settings() -> list[Any]:
-    return [
+    settings: list[Any] = [
         Header(text=t("chat_list")),
         Text(text=t("hide_stories"), link_alias=Keys.hide_stories, on_click=open_extera_tab(Keys.hide_stories), icon=resolve_icon("extera_outline")),
         Text(
@@ -76,11 +76,6 @@ def _chat_settings() -> list[Any]:
         Switch(text=t("hide_action_bar_add_shortcut"), key=Keys.hide_action_bar_add_shortcut),
         Switch(text=t("hide_action_bar_report"), key=Keys.hide_action_bar_report),
         Switch(text=t("hide_action_bar_clear_history"), key=Keys.hide_action_bar_clear_history),
-    ]
-
-
-def _chat_elements_settings() -> list[Any]:
-    settings: list[Any] = [
         Header(text=t("gifts")),
         Switch(text=t("hide_bottom_gift_button"), key=Keys.hide_bottom_gift_button),
         Switch(text=t("hide_gift_cards"), key=Keys.hide_gift_cards),
@@ -138,12 +133,12 @@ def _emoji_settings() -> list[Any]:
     return [
         Header(text=t("sticker_hide_header")),
         *hide_group_rows("premium_emoji_group", t("premium_emoji_settings_header"), Keys.PREMIUM_EMOJI_ROWS),
-        Divider(),
         *hide_group_rows("premium_stickers_group", t("premium_stickers_settings_header"), Keys.PREMIUM_STICKERS_ROWS),
         Divider(),
         Header(text=t("sticker_panel_header")),
         Switch(text=t("hide_group_stickers"), key=Keys.hide_group_stickers),
-        Switch(text=t("hide_emoji_search"), key=Keys.hide_emoji_search, subtext=t("emoji_search_info")),
+        Switch(text=t("hide_emoji_search"), key=Keys.hide_emoji_search),
+        Divider(text=t("emoji_search_info")),
     ]
 
 
@@ -242,23 +237,17 @@ def _interface_settings() -> list[Any]:
     return items
 
 
-def _about_settings() -> list[Any]:
-    return [
-        Text(text=t("github_repository"), icon="msg_link", on_click=open_url_view(GITHUB_URL)),
-        Divider(text=t("github_sub")),
-        Switch(
-            text=t("enable_debug_logs"),
-            key=Keys.enable_debug_logs,
-        ),
-    ]
-
-
 def get_main_settings_list() -> list[Any]:
     return [
-        Text(text=t("category_chat"), icon="msg_msgbubble3_solar", create_sub_fragment=_chat_settings, link_alias=Keys.chatSettings),
-        Text(text=t("category_chat_elements"), icon="msg_discussion", create_sub_fragment=_chat_elements_settings, link_alias=Keys.chatElementsSettings),
-        Text(text=t("category_emoji"), icon="msg_reactions_solar", create_sub_fragment=_emoji_settings, link_alias=Keys.emojiSettings),
+        Header(text=t("settings_header")),
+        Text(text=t("category_interface"), icon="msg_media", create_sub_fragment=_interface_settings, link_alias=Keys.interfaceSettings),
         Text(text=t("category_profile"), icon="msg_contacts", create_sub_fragment=_profile_settings, link_alias=Keys.profileSettings),
-        Text(text=t("category_interface"), icon="msg_settings", create_sub_fragment=_interface_settings, link_alias=Keys.interfaceSettings),
-        Text(text=t("category_about"), icon="msg_help", create_sub_fragment=_about_settings, link_alias=Keys.aboutSettings),
+        Text(text=t("category_chat"), icon="msg_discussion", create_sub_fragment=_chat_settings, link_alias=Keys.chatSettings),
+        Text(text=t("category_emoji"), icon="msg_reactions", create_sub_fragment=_emoji_settings, link_alias=Keys.emojiSettings),
+        Divider(),
+        Header(text=t("other_header")),
+        Text(text=t("channel_link"), icon="msg_channel", on_click=open_url_view(CHANNEL_URL)),
+        Text(text=t("forum_link"), icon="msg_viewchats", on_click=open_url_view(FORUM_URL)),
+        Text(text=t("translate_link"), icon="msg_translate", on_click=open_url_view(GITHUB_URL)),
+        Text(text=t("github_repository"), icon="msg_delete", on_click=open_url_view(GITHUB_URL)),
     ]

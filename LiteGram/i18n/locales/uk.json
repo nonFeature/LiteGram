@@ -1,10 +1,13 @@
 {
+  "settings_header": "Налаштування",
   "category_chat": "Чати",
-  "category_chat_elements": "Елементи чату",
   "category_emoji": "Емодзі та наліпки",
   "category_profile": "Профіль",
   "category_interface": "Інтерфейс",
-  "category_about": "Про плагін",
+  "other_header": "Інше",
+  "channel_link": "Канал",
+  "forum_link": "Форум",
+  "translate_link": "Переклад",
   "plugin_description": "Прибирає платні та зайві функції з Telegram",
   "settings_options": "Меню налаштувань",
   "hide_premium_row": "«Telegram Premium»",
@@ -90,9 +93,9 @@
   "hide_premium_features": "Приховати преміум-функції",
   "premium_features_info": "Частина налаштувань приватності, теги папок і переклад чатів",
   "hide_send_money": "Приховати «Надіслати гроші»",
-  "github_repository": "Репозиторій на GitHub (постав ⭐!)",
-  "github_sub": "Можна було б і на elyx-формат перейти, але ліньки, і так свій білдер є...",
-  "enable_debug_logs": "Логи плагіна",
+  "github_repository": "Вихідний код",
+  "debug_logs_enabled": "Логи плагіна увімкнено",
+  "debug_logs_disabled": "Логи плагіна вимкнено",
   "restart_required": "Перезапустіть застосунок, щоб застосувати зміни.",
   "restart": "ПЕРЕЗАПУСТИТИ"
 }

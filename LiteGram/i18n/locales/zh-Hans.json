@@ -1,10 +1,13 @@
 {
+  "settings_header": "设置",
   "category_chat": "聊天",
-  "category_chat_elements": "聊天元素",
   "category_emoji": "表情与贴纸",
   "category_profile": "个人资料",
   "category_interface": "界面",
-  "category_about": "关于插件",
+  "other_header": "其他",
+  "channel_link": "频道",
+  "forum_link": "论坛",
+  "translate_link": "翻译",
   "plugin_description": "移除 Telegram 中的付费和冗余功能",
   "settings_options": "设置菜单",
   "hide_premium_row": "“Telegram Premium”",
@@ -90,9 +93,9 @@
   "hide_premium_features": "隐藏 Premium 功能",
   "premium_features_info": "部分隐私设置、分组标签和聊天翻译",
   "hide_send_money": "隐藏“转账”",
-  "github_repository": "GitHub 仓库（点个 ⭐ 吧！）",
-  "github_sub": "本来也可以换成 elyx 格式，但懒得折腾了，反正自己的构建脚本也挺好用的……",
-  "enable_debug_logs": "插件日志",
+  "github_repository": "源代码",
+  "debug_logs_enabled": "已开启插件日志",
+  "debug_logs_disabled": "已关闭插件日志",
   "restart_required": "重启应用以使更改生效。",
   "restart": "立即重启"
 }

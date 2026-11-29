@@ -1,4 +1,6 @@
 GITHUB_URL = "https://github.com/nonFeature/LiteGram"
+CHANNEL_URL = "https://t.me/nonPlugins"
+FORUM_URL = "https://t.me/nonForum"
 WALLET_BOT_ID = 1985737506
 
 
