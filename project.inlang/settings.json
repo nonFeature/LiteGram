@@ -3,7 +3,9 @@
   "baseLocale": "en",
   "locales": [
     "en",
-    "ru"
+    "ru",
+    "uk",
+    "zh-Hans"
   ],
   "modules": [
     "https://cdn.jsdelivr.net/npm/@inlang/plugin-i18next@6/dist/index.js"
