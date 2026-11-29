@@ -9,9 +9,17 @@ _Locale = None
 _cached_lang = None
 
 
-def _normalize_lang(code: str) -> str:
-    # "pt-BR" -> "pt", "ru-raw" -> "ru"
-    return (code or "").lower().replace("_", "-").replace("-raw", "").split("-", 1)[0]
+def _resolve_lang(code: str) -> str | None:
+    # "pt-BR" -> "pt-br" or "pt", "ru-raw" -> "ru"
+    normalized = (code or "").lower().replace("_", "-").replace("-raw", "").strip()
+    if not normalized:
+        return None
+    if normalized in STRINGS:
+        return normalized
+    base = normalized.split("-", 1)[0]
+    if base in STRINGS:
+        return base
+    return None
 
 
 def _detect_language() -> str:
@@ -24,8 +32,8 @@ def _detect_language() -> str:
         if _LocaleController:
             info = _LocaleController.getInstance().getCurrentLocaleInfo()
             if info:
-                code = _normalize_lang(str(info.getLangCode()))
-                if code in STRINGS:
+                code = _resolve_lang(str(info.getLangCode()))
+                if code is not None:
                     return code
     except Exception:
         pass
@@ -34,8 +42,9 @@ def _detect_language() -> str:
         if _Locale is None:
             _Locale = find_class("java.util.Locale")
         if _Locale:
-            code = _normalize_lang(str(_Locale.getDefault().getLanguage()))
-            if code in STRINGS:
+            default_locale = _Locale.getDefault()
+            code = _resolve_lang(str(default_locale.toLanguageTag())) or _resolve_lang(str(default_locale.getLanguage()))
+            if code is not None:
                 return code
     except Exception:
         pass

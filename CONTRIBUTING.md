@@ -35,7 +35,9 @@ uv run extera dist/LegacyGram.plugin # Runs a dev server
 │   ├── data/                   # Constants
 │   ├── features/               # Features by categories
 │   ├── i18n/                   # Internationalization system
-│   │   └── locales.py          # Localization
+│   │   ├── i18n.py             # Translation helpers
+│   │   ├── locales.py          # Locale loader (bundled from JSON at build)
+│   │   └── locales/            # JSON locale files (en.json, ru.json, ...)
 │   ├── ui/                     # Settings UI
 │   └── utils/                  # Helper functions
 │

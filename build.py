@@ -2,6 +2,7 @@ import argparse
 import ast
 import base64
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -35,6 +36,8 @@ ROOT_DIST_DIR = SCRIPT_DIR.parent.parent
 OUTPUT_FILENAME = "LiteGram.plugin"
 SRC_DIR = SCRIPT_DIR / "LiteGram"
 HEADER_FILE = SRC_DIR / "header.py"
+LOCALES_REL_PATH = Path("i18n") / "locales.py"
+LOCALES_DIR = SRC_DIR / "i18n" / "locales"
 
 PRIORITY_FILES = ["header.py"]
 PRIORITY_DIRS = ["data", "i18n", "utils"]
@@ -682,6 +685,35 @@ def compile_kotlin_to_dex(minify: bool = False) -> bool:
     return True
 
 
+def generate_locales_code() -> str:
+    """Loads JSON locale files and serializes them into a Python STRINGS dict."""
+    if not LOCALES_DIR.is_dir():
+        raise FileNotFoundError(f"Locales directory not found: {LOCALES_DIR}")
+
+    strings: dict[str, dict[str, str]] = {}
+    for json_path in sorted(LOCALES_DIR.glob("*.json")):
+        lang = json_path.stem.lower().replace("_", "-")
+        with json_path.open(encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            raise ValueError(f"Locale file must contain a JSON object: {json_path}")
+        entries = {str(k): str(v) for k, v in data.items() if v is not None and str(v) != ""}
+        if entries:
+            strings[lang] = entries
+
+    if not strings:
+        raise ValueError(f"No locale strings found in {LOCALES_DIR}")
+
+    lines = ["STRINGS = {"]
+    for lang, entries in strings.items():
+        lines.append(f"    {json.dumps(lang, ensure_ascii=False)}: {{")
+        for key, value in entries.items():
+            lines.append(f"        {json.dumps(key, ensure_ascii=False)}: {json.dumps(value, ensure_ascii=False)},")
+        lines.append("    },")
+    lines.append("}\n")
+    return "\n".join(lines)
+
+
 def build():
     args = parse_args()
     print(f"🚀 Starting build: {OUTPUT_FILENAME}...")
@@ -715,7 +747,14 @@ def build():
     for file_path in merge_order:
         print(f"📦 Merging: {file_path}")
         body_content.append(f"\n# === {file_path} ===\n")
-        body_content.extend(process_file_content(file_path))
+        if file_path == LOCALES_REL_PATH:
+            try:
+                body_content.append(generate_locales_code())
+            except Exception as e:
+                print(f"❌ Error loading locales: {e}")
+                sys.exit(1)
+        else:
+            body_content.extend(process_file_content(file_path))
 
     imports_block = generate_imports_block()
     combined_code = imports_block + "".join(body_content)
