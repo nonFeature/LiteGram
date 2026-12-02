@@ -1,6 +1,7 @@
 GITHUB_URL = "https://github.com/nonFeature/LiteGram"
 CHANNEL_URL = "https://t.me/nonPlugins"
 FORUM_URL = "https://t.me/nonForum"
+TR_URL = "https://fink.inlang.com/?repo=github.com%2FnonFeature%2FLiteGram&branch=main&project=project.inlang"
 WALLET_BOT_ID = 1985737506
 
 

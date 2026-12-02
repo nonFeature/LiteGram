@@ -2,7 +2,7 @@ from typing import Any
 
 from ui.settings import Divider, Header, Text
 
-from LiteGram.data.constants import CHANNEL_URL, FORUM_URL, GITHUB_URL, Keys
+from LiteGram.data.constants import CHANNEL_URL, FORUM_URL, GITHUB_URL, TR_URL, Keys
 from LiteGram.i18n.i18n import t
 from LiteGram.main import LiteGramPlugin
 from LiteGram.utils.dex_utils import dex_bridge
@@ -248,6 +248,6 @@ def get_main_settings_list() -> list[Any]:
         Header(text=t("other_header")),
         Text(text=t("channel_link"), icon="msg_channel", on_click=open_url_view(CHANNEL_URL)),
         Text(text=t("forum_link"), icon="msg_viewchats", on_click=open_url_view(FORUM_URL)),
-        Text(text=t("translate_link"), icon="msg_translate", on_click=open_url_view(GITHUB_URL)),
+        Text(text=t("translate_link"), icon="msg_translate", on_click=open_url_view(TR_URL)),
         Text(text=t("github_repository"), icon="msg_delete", on_click=open_url_view(GITHUB_URL)),
     ]
