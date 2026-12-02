@@ -504,6 +504,38 @@ def download_tools(tools_dir: Path):
     ensure_xposed_stub_jar(tools_dir)
 
 
+def compress_dex(dex_bytes: bytes) -> str:
+    """Raw DEFLATE (level 9) + base64: same size as zlib, faster to unpack."""
+    compressor = zlib.compressobj(9, zlib.DEFLATED, -15)
+    payload = compressor.compress(dex_bytes) + compressor.flush()
+    return base64.b64encode(payload).decode("ascii")
+
+
+def dex_file_has_payload(dex_file: Path) -> bool:
+    try:
+        return 'DEX_DATA = "' in dex_file.read_text(encoding="utf-8")
+    except OSError:
+        return False
+
+
+def inject_dex(dex_path: Path, dex_file: Path) -> bool:
+    dex_bytes = dex_path.read_bytes()
+    dex_hash = hashlib.sha256(dex_bytes).hexdigest()
+    payload = compress_dex(dex_bytes)
+
+    dex_file.parent.mkdir(parents=True, exist_ok=True)
+    dex_file.write_text(
+        f'DEX_DATA = "{payload}"  # noqa: E501\nDEX_HASH = "{dex_hash}"\n',
+        encoding="utf-8",
+    )
+    saved = 100 * (1 - len(payload) / len(dex_bytes)) if dex_bytes else 0.0
+    print(
+        f"Injected DEX into {dex_file.name} (SHA-256: {dex_hash[:12]}..., "
+        f"raw: {len(dex_bytes) / 1024:.1f} KB, packed: {len(payload) / 1024:.1f} KB, -{saved:.1f}%)"
+    )
+    return True
+
+
 def compile_kotlin_to_dex(minify: bool = False) -> bool:
     kt_files = sorted(set(SRC_DIR.rglob("*.kt")) | set((SCRIPT_DIR / "kotlin").glob("*.kt") if (SCRIPT_DIR / "kotlin").exists() else []))
     if not kt_files:
@@ -516,10 +548,17 @@ def compile_kotlin_to_dex(minify: bool = False) -> bool:
 
     hash_content = b"".join(f.read_bytes() for f in sorted(kt_files)) + str(minify).encode("utf-8") + b"zlib_v1"
     current_hash = hashlib.md5(hash_content).hexdigest()
-    if hash_file.exists() and dex_file.exists():
-        if hash_file.read_text(encoding="utf-8").strip() == current_hash:
+    if hash_file.exists() and dex_file.exists() and hash_file.read_text(encoding="utf-8").strip() == current_hash:
+        if dex_file_has_payload(dex_file):
             print("Kotlin files unchanged. Skipping compilation.")
             return True
+        cached_dex = next(
+            (p for p in (build_dir / "classes.dex", build_dir / "dex_out" / "classes.dex") if p.exists()),
+            None,
+        )
+        if cached_dex is not None:
+            print("Kotlin files unchanged. Re-packing cached DEX...")
+            return inject_dex(cached_dex, dex_file)
 
     java_exe = check_java()
     if not java_exe:
@@ -669,19 +708,10 @@ def compile_kotlin_to_dex(minify: bool = False) -> bool:
     except Exception:
         pass
 
-    with open(dex_path, "rb") as f:
-        dex_bytes = f.read()
-        dex_hash = hashlib.sha256(dex_bytes).hexdigest()
-        compressed_dex = zlib.compress(dex_bytes, 9)
-        dex_b64 = base64.b64encode(compressed_dex).decode("utf-8")
-
-    dex_file.parent.mkdir(exist_ok=True)
-    with open(dex_file, "w", encoding="utf-8") as f:
-        f.write(f'DEX_B64 = "{dex_b64}"  # noqa: E501\n')
-        f.write(f'DEX_HASH = "{dex_hash}"\n')
+    if not inject_dex(dex_path, dex_file):
+        return False
 
     hash_file.write_text(current_hash, encoding="utf-8")
-    print(f"Injected DEX into {dex_file.name} (SHA-256: {dex_hash[:12]}..., raw: {len(dex_bytes) / 1024:.1f} KB, zlib: {len(compressed_dex) / 1024:.1f} KB).")
     return True
 
 
