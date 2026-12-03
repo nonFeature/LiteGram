@@ -1,21 +1,8 @@
 from hook_utils import find_class
 
-from LiteGram.i18n.locales import STRINGS
+from LiteGram.i18n.locales import LANG_ALIASES, STRINGS
 
 _DEFAULT_LANG = "en"
-
-_LANG_ALIASES = {
-    "zh": "zh-hans",
-    "zh-cn": "zh-hans",
-    "zh-sg": "zh-hans",
-    "zh-hans-cn": "zh-hans",
-    "zh-hans-sg": "zh-hans",
-    "zh-tw": "zh-hant",
-    "zh-hk": "zh-hant",
-    "zh-mo": "zh-hant",
-    "zh-hant-tw": "zh-hant",
-    "zh-hant-hk": "zh-hant",
-}
 
 _LocaleController = None
 _Locale = None
@@ -29,7 +16,7 @@ def _resolve_lang(code: str) -> str | None:
         return None
     if normalized in STRINGS:
         return normalized
-    alias = _LANG_ALIASES.get(normalized)
+    alias = LANG_ALIASES.get(normalized)
     if alias and alias in STRINGS:
         return alias
     base = normalized.split("-", 1)[0]

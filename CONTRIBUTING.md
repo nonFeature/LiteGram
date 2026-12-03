@@ -36,8 +36,8 @@ uv run extera dist/LegacyGram.plugin # Runs a dev server
 │   ├── features/               # Features by categories
 │   ├── i18n/                   # Internationalization system
 │   │   ├── i18n.py             # Translation helpers
-│   │   ├── locales.py          # Locale loader (bundled from JSON at build)
-│   │   └── locales/            # JSON locale files (en.json, ru.json, ...)
+│   │   ├── locales.py          # Locale loader (bundled from YAML at build)
+│   │   └── locales/            # YAML locale files (en.yaml, ru.yaml, ...)
 │   ├── ui/                     # Settings UI
 │   └── utils/                  # Helper functions
 │
@@ -59,6 +59,18 @@ uv run extera dist/LegacyGram.plugin # Runs a dev server
 ├── pyproject.toml              # Project Configuration File
 └── uv.lock                     # lockfile for uv
 ```
+
+
+## Translations
+`LiteGram/i18n/locales/en.yaml` is the source language and the only file edited by hand.
+Other languages are stored in [SimpleLocalize](https://simplelocalize.io) and come back as
+pull requests from the bot (`simplelocalize-github.yml` at the repo root):
+
+- keys are flat, so YAML stays a plain `key: "text"` list;
+- new keys are uploaded on push, translated ones are downloaded into `{lang}.yaml`;
+- `zh-Hans` is pinned by path, because `{lang}` would use the SimpleLocalize language key.
+
+The build inlines the strings into `STRINGS`, the plugin never reads YAML at runtime.
 
 
 ## Coding Standards

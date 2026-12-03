@@ -1,0 +1,33 @@
+# Documentation: https://simplelocalize.io/docs/integrations/github-app/
+# Source of truth: LiteGram/i18n/locales/en.yaml, the rest arrives in bot pull requests.
+# {lang} is the SimpleLocalize language key, so zh-Hans is pinned explicitly below.
+
+upload:
+  when:
+    push:
+  files:
+    - path: "LiteGram/i18n/locales/en.yaml"
+      format: "yaml"
+      language-key: "en"
+      options:
+        - UPDATE_TRANSLATIONS
+        - DEPRECATE_NOT_PRESENT_KEYS
+        - ACTIVATE_PRESENT_KEYS
+        - UPDATE_ORDER
+
+download:
+  files:
+    - path: "LiteGram/i18n/locales/{lang}.yaml"
+      format: "yaml"
+      # LEXICOGRAPHICAL alphabetizes the file, IMPORT_ORDER keeps the order of en.yaml.
+      sort: "IMPORT_ORDER"
+      options:
+        - "EXCLUDE_DEPRECATED_KEYS"
+      language-paths:
+        # Rename the key if the project uses zh-CN instead of zh-Hans.
+        zh-Hans: "LiteGram/i18n/locales/zh-Hans.yaml"
+
+# Uncomment to create a pull request with updated translations
+#pull-request:
+#  title: "Update translations"
+#  body: "This PR updates translations for the project."

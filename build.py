@@ -13,6 +13,8 @@ import zlib
 from collections import defaultdict
 from pathlib import Path
 
+import yaml
+
 if sys.platform == "win32":
     _reconf = getattr(sys.stdout, "reconfigure", None)
     if callable(_reconf):
@@ -716,17 +718,17 @@ def compile_kotlin_to_dex(minify: bool = False) -> bool:
 
 
 def generate_locales_code() -> str:
-    """Loads JSON locale files and serializes them into a Python STRINGS dict."""
+    """Loads YAML locale files and serializes them into a Python STRINGS dict."""
     if not LOCALES_DIR.is_dir():
         raise FileNotFoundError(f"Locales directory not found: {LOCALES_DIR}")
 
     strings: dict[str, dict[str, str]] = {}
-    for json_path in sorted(LOCALES_DIR.glob("*.json")):
-        lang = json_path.stem.lower().replace("_", "-")
-        with json_path.open(encoding="utf-8") as f:
-            data = json.load(f)
+    for yaml_path in sorted(LOCALES_DIR.glob("*.yaml")):
+        lang = yaml_path.stem.lower().replace("_", "-")
+        with yaml_path.open(encoding="utf-8") as f:
+            data = yaml.safe_load(f)
         if not isinstance(data, dict):
-            raise ValueError(f"Locale file must contain a JSON object: {json_path}")
+            raise ValueError(f"Locale file must contain a YAML object: {yaml_path}")
         entries = {str(k): str(v) for k, v in data.items() if v is not None and str(v) != ""}
         if entries:
             strings[lang] = entries
