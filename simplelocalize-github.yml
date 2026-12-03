@@ -1,11 +1,13 @@
 # Documentation: https://simplelocalize.io/docs/integrations/github-app/
-# Source of truth: LiteGram/i18n/locales/en.yaml, the rest arrives in bot pull requests.
-# {lang} is the SimpleLocalize language key, so zh-Hans is pinned explicitly below.
+# Source of truth: LiteGram/i18n/locales/en.yaml; other languages live in SimpleLocalize
+# and come back as bot pull requests. {lang} is the SimpleLocalize language key,
+# so the Chinese file is pinned by path instead of relying on the key spelling.
 
 upload:
   when:
     push:
   files:
+    # en: only this file decides key order and deprecation
     - path: "LiteGram/i18n/locales/en.yaml"
       format: "yaml"
       language-key: "en"
@@ -14,6 +16,19 @@ upload:
         - DEPRECATE_NOT_PRESENT_KEYS
         - ACTIVATE_PRESENT_KEYS
         - UPDATE_ORDER
+    # already translated languages: upload them too, otherwise the project starts
+    # empty for ru/uk/zh and the first download wipes those files
+    - path: "LiteGram/i18n/locales/{lang}.yaml"
+      format: "yaml"
+      options:
+        - UPDATE_TRANSLATIONS
+        - ACTIVATE_PRESENT_KEYS
+      language-paths:
+        en: "LiteGram/i18n/locales/en.yaml"
+        ru: "LiteGram/i18n/locales/ru.yaml"
+        uk: "LiteGram/i18n/locales/uk.yaml"
+        # Rename the key if the project uses zh-CN instead of zh-Hans.
+        zh-Hans: "LiteGram/i18n/locales/zh-Hans.yaml"
 
 download:
   files:
@@ -24,6 +39,8 @@ download:
       options:
         - "EXCLUDE_DEPRECATED_KEYS"
       language-paths:
+        ru: "LiteGram/i18n/locales/ru.yaml"
+        uk: "LiteGram/i18n/locales/uk.yaml"
         # Rename the key if the project uses zh-CN instead of zh-Hans.
         zh-Hans: "LiteGram/i18n/locales/zh-Hans.yaml"
 

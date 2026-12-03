@@ -17,11 +17,19 @@ LANG_ALIASES = {
     "zh-hant-hk": "zh-hant",
 }
 
+# Languages we ship: a regional file (ru-RU.yaml, uk-UA.yaml) still means the base locale.
+BASE_LANGS = ("en", "ru", "uk")
+
 
 def locale_key(stem: str) -> str:
     """File stem or language code -> canonical locale key used in STRINGS."""
     lang = stem.lower().replace("_", "-")
-    return LANG_ALIASES.get(lang, lang)
+    if lang in LANG_ALIASES:
+        return LANG_ALIASES[lang]
+    base = lang.split("-", 1)[0]
+    if base in BASE_LANGS:
+        return base
+    return lang
 
 
 def _load_strings() -> dict[str, dict[str, str]]:

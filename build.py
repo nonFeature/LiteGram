@@ -41,6 +41,16 @@ HEADER_FILE = SRC_DIR / "header.py"
 LOCALES_REL_PATH = Path("i18n") / "locales.py"
 LOCALES_DIR = SRC_DIR / "i18n" / "locales"
 
+
+def locale_key(stem: str) -> str:
+    """Locale file stem -> STRINGS key, using the plugin's own alias table."""
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    from LiteGram.i18n.locales import locale_key as canonical
+
+    return canonical(stem)
+
+
 PRIORITY_FILES = ["header.py"]
 PRIORITY_DIRS = ["data", "i18n", "utils"]
 LAST_FILES = ["ui/settings.py", "main.py"]
@@ -724,7 +734,7 @@ def generate_locales_code() -> str:
 
     strings: dict[str, dict[str, str]] = {}
     for yaml_path in sorted(LOCALES_DIR.glob("*.yaml")):
-        lang = yaml_path.stem.lower().replace("_", "-")
+        lang = locale_key(yaml_path.stem)
         with yaml_path.open(encoding="utf-8") as f:
             data = yaml.safe_load(f)
         if not isinstance(data, dict):
