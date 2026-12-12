@@ -613,6 +613,7 @@ def compile_kotlin_to_dex(minify: bool = False) -> bool:
         classpath,
         "-jvm-target",
         "1.8",
+        "-no-jdk",
     ]
     if minify:
         cmd_kotlinc.extend(
