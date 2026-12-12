@@ -455,6 +455,29 @@ object PremiumEmojiHook {
         }
         hookAllMethods(reactionsContainerLayoutClass, "showCustomEmojiReactionDialog", reactionsFilterHook, unhooksList)
         hookAllMethods(reactionsContainerLayoutClass, "setMessage", reactionsFilterHook, unhooksList)
+
+        val setVisibleReactionsListMethod = reactionsContainerLayoutClass?.declaredMethods?.firstOrNull {
+            it.name == "setVisibleReactionsList" && it.parameterTypes.size == 2
+        }?.also { it.isAccessible = true }
+        hookAllMethods(reactionsContainerLayoutClass, "setMessage", object : XC_MethodHook() {
+            override fun afterHookedMethod(param: MethodHookParam) {
+                if (!hidePremiumEmojiReactions) return
+                val layout = param.thisObject ?: return
+                if (getPrivateField(layout, "type") != 0) return
+                try {
+                    val all = getPrivateField(layout, "allReactionsList") as? ArrayList<*> ?: return
+                    for (i in all.size - 1 downTo 0) {
+                        val item = all[i] ?: continue
+                        if ((getPrivateField(item, "documentId") as? Long ?: 0L) != 0L) all.removeAt(i)
+                    }
+                    val hitLimit = getPrivateField(layout, "hitLimit") as? Boolean ?: false
+                    setPrivateField(layout, "allReactionsAvailable", false)
+                    setPrivateField(layout, "showExpandableReactions", !hitLimit && all.size > 16)
+                    val animated = param.args?.getOrNull(2) as? Boolean ?: false
+                    setVisibleReactionsListMethod?.invoke(layout, ArrayList<Any?>(all), animated)
+                } catch (_: Throwable) {}
+            }
+        }, unhooksList)
         hookAllMethods(reactionsContainerLayoutClass, "setVisibleReactionsList", reactionsFilterHook, unhooksList)
         hookAllConstructors(reactionsContainerLayoutClass, reactionsFilterHook, unhooksList)
     }
