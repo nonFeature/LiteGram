@@ -34,6 +34,7 @@ class Keys:
     # --- Drawer Options ---
     drawer_options = "drawerSettings"  # ETG
     hide_profile_actions_stream_button = "hideProfileActionsStreamButton"
+    hide_profile_create_group_button = "hideProfileCreateGroupButton"
 
     # --- Chat List ---
     hide_stories = "hideStories"  # ETG

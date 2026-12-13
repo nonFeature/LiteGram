@@ -7,6 +7,7 @@ _PROFILE_ACTIONS_KEYS = (
     Keys.hide_profile_actions_gift_button,
     Keys.hide_profile_actions_stories_button,
     Keys.hide_profile_actions_stream_button,
+    Keys.hide_profile_create_group_button,
 )
 
 

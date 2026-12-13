@@ -16,6 +16,7 @@ object ProfileActionsHook {
     @Volatile @JvmStatic var hideGiftButton: Boolean = false
     @Volatile @JvmStatic var hideStoriesButton: Boolean = false
     @Volatile @JvmStatic var hideStreamButton: Boolean = false
+    @Volatile @JvmStatic var hideCreateGroupButton: Boolean = false
 
     private val localUnhooks = ArrayList<XC_MethodHook.Unhook>()
 
@@ -25,6 +26,7 @@ object ProfileActionsHook {
             "hideProfileActionsGiftButton", "hide_profile_actions_gift_button" -> hideGiftButton = enabled
             "hideProfileActionsStoriesButton", "hide_profile_actions_stories_button" -> hideStoriesButton = enabled
             "hideProfileActionsStreamButton", "hide_profile_actions_stream_button" -> hideStreamButton = enabled
+            "hideProfileCreateGroupButton", "hide_profile_create_group_button" -> hideCreateGroupButton = enabled
         }
     }
 
@@ -42,6 +44,7 @@ object ProfileActionsHook {
         hideGiftButton = false
         hideStoriesButton = false
         hideStreamButton = false
+        hideCreateGroupButton = false
     }
 
     private fun hookAllMethods(
@@ -116,6 +119,14 @@ object ProfileActionsHook {
                 }
             }, unhooksList)
         }
+
+        // Common Groups uses this predicate for the row count, view type and chat index.
+        val commonGroupsAdapterClass = ReflectionCache.findClass("org.telegram.ui.Components.SharedMediaLayout\$CommonGroupsAdapter", cl)
+        hookAllMethods(commonGroupsAdapterClass, "hasCreateRow", object : XC_MethodHook(120) {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                if (hideCreateGroupButton) param.setResult(false)
+            }
+        }, unhooksList)
 
         // 2. ProfileActivity.updateBottomButtonY
         if (profileActivityClass != null) {

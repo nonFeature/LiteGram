@@ -41,16 +41,6 @@ HEADER_FILE = SRC_DIR / "header.py"
 LOCALES_REL_PATH = Path("i18n") / "locales.py"
 LOCALES_DIR = SRC_DIR / "i18n" / "locales"
 
-
-def locale_key(stem: str) -> str:
-    """Locale file stem -> STRINGS key, using the plugin's own alias table."""
-    if str(SCRIPT_DIR) not in sys.path:
-        sys.path.insert(0, str(SCRIPT_DIR))
-    from LiteGram.i18n.locales import locale_key as canonical
-
-    return canonical(stem)
-
-
 PRIORITY_FILES = ["header.py"]
 PRIORITY_DIRS = ["data", "i18n", "utils"]
 LAST_FILES = ["ui/settings.py", "main.py"]
@@ -729,9 +719,13 @@ def compile_kotlin_to_dex(minify: bool = False) -> bool:
 
 
 def generate_locales_code() -> str:
-    """Loads YAML locale files and serializes them into a Python STRINGS dict."""
+    """Inline the locale data used at runtime in place of i18n/locales.py."""
     if not LOCALES_DIR.is_dir():
         raise FileNotFoundError(f"Locales directory not found: {LOCALES_DIR}")
+
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    from LiteGram.i18n.locales import LANG_ALIASES, locale_key
 
     strings: dict[str, dict[str, str]] = {}
     for yaml_path in sorted(LOCALES_DIR.glob("*.yaml")):
@@ -747,7 +741,7 @@ def generate_locales_code() -> str:
     if not strings:
         raise ValueError(f"No locale strings found in {LOCALES_DIR}")
 
-    lines = ["STRINGS = {"]
+    lines = [f"LANG_ALIASES = {json.dumps(LANG_ALIASES, ensure_ascii=False)}", "STRINGS = {"]
     for lang, entries in strings.items():
         lines.append(f"    {json.dumps(lang, ensure_ascii=False)}: {{")
         for key, value in entries.items():

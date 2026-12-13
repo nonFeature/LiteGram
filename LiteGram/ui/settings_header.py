@@ -1,13 +1,14 @@
 # type: ignore
 import weakref
 
+from com.exteragram.messenger.plugins import PluginsController
 from hook_utils import find_class, get_private_field
 from java import dynamic_proxy, jint
 from ui.bulletin import BulletinHelper
 
 from LiteGram.data.constants import Keys
-from LiteGram.header import __icon__, __name__
-from LiteGram.i18n.i18n import t
+from LiteGram.header import __icon__, __id__, __name__
+from LiteGram.i18n.i18n import refresh_language, t
 from LiteGram.utils.xposed_utils import BaseHook
 
 _DEBUG_ICON = "feature_plugins/9"
@@ -131,8 +132,12 @@ class LiteGramSettingsHeaderHook(BaseHook):
                 return
 
             plugin_obj = get_private_field(activity, "plugin")
-            if not plugin_obj or str(plugin_obj.getId()) != "litegram":
+            if not plugin_obj or str(plugin_obj.getId()) != __id__:
                 return
+
+            # exteraGram reuses the last list returned by create_settings().
+            if refresh_language():
+                PluginsController.getInstance().loadPluginSettings(__id__)
 
             if get_private_field(activity, "createSubFragmentCallback") is not None:
                 return

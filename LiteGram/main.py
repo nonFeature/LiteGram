@@ -104,6 +104,7 @@ class LiteGramPlugin(BasePlugin):
             Keys.hide_profile_actions_gift_button,
             Keys.hide_profile_actions_stories_button,
             Keys.hide_profile_actions_stream_button,
+            Keys.hide_profile_create_group_button,
             Keys.hide_action_bar_live_stream,
             Keys.hide_action_bar_clear_history,
             Keys.hide_action_bar_report,
