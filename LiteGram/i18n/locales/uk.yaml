@@ -69,6 +69,7 @@ profile_buttons: Кнопки в профілі
 hide_profile_actions_gift_button: Приховати «Надіслати подарунок»
 hide_profile_actions_stories_button: Приховати кнопку «Нова історія»
 hide_profile_actions_stream_button: Приховати кнопку «Трансляція» / «Відеочат»
+hide_profile_create_group_button: Приховати «Створити групу з…»
 profile_tabs: Вкладки в профілі
 hide_stories_tab: Приховати «Історії»
 hide_gifts_tab: Приховати «Подарунки»

@@ -69,6 +69,7 @@ profile_buttons: 个人资料按钮
 hide_profile_actions_gift_button: 隐藏“赠送礼物”
 hide_profile_actions_stories_button: 隐藏“发布动态”按钮
 hide_profile_actions_stream_button: 隐藏“直播”/“视频聊天”按钮
+hide_profile_create_group_button: 隐藏“与…创建群组”按钮
 profile_tabs: 个人资料标签页
 hide_stories_tab: 隐藏“动态”
 hide_gifts_tab: 隐藏“礼物”

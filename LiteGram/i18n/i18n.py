@@ -28,16 +28,22 @@ def _resolve_lang(code: str) -> str | None:
 def _detect_language() -> str:
     global _LocaleController, _Locale
 
-    # Telegram's own language setting first, the OS locale second
+    # A custom pack may have an arbitrary short name but a supported base language.
     try:
         if _LocaleController is None:
             _LocaleController = find_class("org.telegram.messenger.LocaleController")
         if _LocaleController:
-            info = _LocaleController.getInstance().getCurrentLocaleInfo()
+            controller = _LocaleController.getInstance()
+            info = controller.getCurrentLocaleInfo()
             if info:
-                code = _resolve_lang(str(info.getLangCode()))
+                code = _resolve_lang(str(info.getLangCode())) or _resolve_lang(str(info.getBaseLangCode())) or _resolve_lang(str(info.pluralLangCode or ""))
                 if code is not None:
                     return code
+
+            # Telegram sets Locale.getDefault() to the app locale when applying a pack.
+            system_locale = controller.getSystemDefaultLocale()
+            if system_locale:
+                return _resolve_lang(str(system_locale.toLanguageTag())) or _DEFAULT_LANG
     except Exception:
         pass
 
@@ -55,11 +61,18 @@ def _detect_language() -> str:
     return _DEFAULT_LANG
 
 
-def get_system_language() -> str:
+def refresh_language() -> bool:
+    """Update the menu's language once per rebuild, avoiding Java calls for each label."""
     global _cached_lang
+    previous = _cached_lang
+    _cached_lang = _detect_language()
+    return previous is not None and previous != _cached_lang
+
+
+def get_system_language() -> str:
     if _cached_lang is None:
-        _cached_lang = _detect_language()
-    return _cached_lang
+        refresh_language()
+    return _cached_lang or _DEFAULT_LANG
 
 
 def t(key: str, *args) -> str:
