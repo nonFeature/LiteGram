@@ -11,33 +11,33 @@ forum_link: Форум
 translate_link: Перевод
 plugin_description: Убирает платные и лишние функции из Telegram
 settings_options: Меню настроек
-hide_premium_row: «Telegram Premium»
-hide_stars_row: «Мои Звёзды»
-hide_wallet_row: «Кошелёк»
-hide_business_row: «Telegram для бизнеса»
-hide_send_a_gift_row: «Отправить подарок»
-hide_help_section: Раздел «Помощь»
-hide_wallet: Скрыть «Кошелёк»
+hide_premium_row: '"Telegram Premium"'
+hide_stars_row: '"Мои Звёзды"'
+hide_wallet_row: '"Кошелёк"'
+hide_business_row: '"Telegram для бизнеса"'
+hide_send_a_gift_row: '"Отправить подарок"'
+hide_help_section: Раздел "Помощь"
+hide_wallet: Скрыть "Кошелёк"
 drawer_options: Боковое меню
 manage_drawer_options: Настроить боковое меню
 chat_list: Список чатов
 hide_stories: Скрыть истории
 hide_action_bar_status: Скрыть статус
 hide_greeting_button: Скрыть приветствие Telegram Business
-greeting_info: Убирает кнопку «установил(а) это сообщение для всех новых чатов» в пустых чатах
+greeting_info: Убирает кнопку "установил(а) это сообщение для всех новых чатов" в пустых чатах
 hide_communities: Скрыть сообщества
 hide_communities_default: Не скрывать
 hide_communities_all: Скрыть полностью
 hide_communities_badges_only: Только возле аватарки
 hide_communities_profile_only: Только в профиле
 action_bar: Три точки
-hide_action_bar_live_stream: Скрыть «Начать трансляцию» и «Видеочат»
-hide_action_bar_archived_stories: Скрыть «Архив историй»
-hide_action_bar_send_gift: Скрыть «Отправить подарок»
-hide_action_bar_boost_group: Скрыть «Голоса»
-hide_action_bar_add_shortcut: Скрыть «Создать ярлык»
-hide_action_bar_report: Скрыть «Пожаловаться»
-hide_action_bar_clear_history: Скрыть «Очистить историю»
+hide_action_bar_live_stream: Скрыть "Начать трансляцию" и "Видеочат"
+hide_action_bar_archived_stories: Скрыть "Архив историй"
+hide_action_bar_send_gift: Скрыть "Отправить подарок"
+hide_action_bar_boost_group: Скрыть "Голоса"
+hide_action_bar_add_shortcut: Скрыть "Создать ярлык"
+hide_action_bar_report: Скрыть "Пожаловаться"
+hide_action_bar_clear_history: Скрыть "Очистить историю"
 gifts: Подарки и деньги
 hide_bottom_gift_button: Скрыть кнопку подарка в поле ввода
 hide_gift_cards: Скрыть карточки подарков
@@ -49,7 +49,7 @@ hide_articles_editor: Скрыть редактор статей
 simplified_articles_editor: Упрощённый редактор статей
 hide_todo_button: Скрыть списки задач
 ai_features_header: ИИ
-hide_ai_button: Скрыть кнопку «AI»
+hide_ai_button: Скрыть кнопку "AI"
 hide_ai_summarize: Скрыть кнопку саммари
 sticker_hide_header: Скрывать...
 premium_emoji_settings_header: Кастомные эмодзи...
@@ -66,13 +66,13 @@ hide_group_stickers: Скрыть стикерпак группы
 hide_emoji_search: Скрыть категории
 emoji_search_info: В поле поиска
 profile_buttons: Кнопки в профиле
-hide_profile_actions_gift_button: Скрыть «Подарить подарок»
-hide_profile_actions_stories_button: Скрыть кнопку «Новой истории»
-hide_profile_actions_stream_button: Скрыть кнопку «Трансляция»/«Видеочат»
-hide_profile_create_group_button: Скрыть «Создать группу с…»
+hide_profile_actions_gift_button: Скрыть "Подарить подарок"
+hide_profile_actions_stories_button: Скрыть кнопку "Новой истории"
+hide_profile_actions_stream_button: Скрыть кнопку "Трансляция/Видеочат"
+hide_profile_create_group_button: Скрыть "Создать группу с…"
 profile_tabs: Вкладки в профиле
-hide_stories_tab: Скрыть «Истории»
-hide_gifts_tab: Скрыть «Подарки»
+hide_stories_tab: Скрыть "Истории"
+hide_gifts_tab: Скрыть "Подарки"
 profile_appearance: Оформление профиля
 manage_reply_elements: Настроить оформление ответов
 hide_profile_background_emoji: Скрыть фоновые эмодзи
@@ -94,7 +94,7 @@ hide_stars_rating: Скрыть рейтинг звёзд
 premium_features_header: Премиум-функции
 hide_premium_features: Скрыть премиум-функции
 premium_features_info: Часть настроек конфиденциальности, теги папок и перевод чатов
-hide_send_money: Скрыть «Отправить деньги»
+hide_send_money: Скрыть "Отправить деньги"
 github_repository: Исходный код
 debug_logs_enabled: Логи плагина включены
 debug_logs_disabled: Логи плагина выключены

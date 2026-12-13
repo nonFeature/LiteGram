@@ -11,33 +11,33 @@ forum_link: 论坛
 translate_link: 翻译
 plugin_description: 移除 Telegram 中的付费和冗余功能
 settings_options: 设置菜单
-hide_premium_row: “Telegram Premium”
-hide_stars_row: “我的星星”
-hide_wallet_row: “钱包”
-hide_business_row: “Telegram 商业版”
-hide_send_a_gift_row: “赠送礼物”
-hide_help_section: “帮助”板块
-hide_wallet: 隐藏“钱包”
+hide_premium_row: '"Telegram Premium"'
+hide_stars_row: '"我的星星"'
+hide_wallet_row: '"钱包"'
+hide_business_row: '"Telegram 商业版"'
+hide_send_a_gift_row: '"赠送礼物"'
+hide_help_section: '"帮助"板块'
+hide_wallet: 隐藏"钱包"
 drawer_options: 侧边栏菜单
 manage_drawer_options: 自定义侧边栏菜单
 chat_list: 聊天列表
 hide_stories: 隐藏动态
 hide_action_bar_status: 隐藏状态
 hide_greeting_button: 隐藏 Telegram Business 问候语
-greeting_info: 移除空白聊天中的“已将此消息设为所有新聊天的问候语”按钮
+greeting_info: 移除空白聊天中的"已将此消息设为所有新聊天的问候语"按钮
 hide_communities: 隐藏社群
 hide_communities_default: 不隐藏
 hide_communities_all: 完全隐藏
 hide_communities_badges_only: 仅在头像旁隐藏
 hide_communities_profile_only: 仅在个人资料中隐藏
 action_bar: 右上角菜单
-hide_action_bar_live_stream: 隐藏“开始直播”和“视频聊天”
-hide_action_bar_archived_stories: 隐藏“已归档动态”
-hide_action_bar_send_gift: 隐藏“赠送礼物”
-hide_action_bar_boost_group: 隐藏“助力群组”
-hide_action_bar_add_shortcut: 隐藏“添加到主屏幕”
-hide_action_bar_report: 隐藏“举报”
-hide_action_bar_clear_history: 隐藏“清除历史记录”
+hide_action_bar_live_stream: 隐藏"开始直播"和"视频聊天"
+hide_action_bar_archived_stories: 隐藏"已归档动态"
+hide_action_bar_send_gift: 隐藏"赠送礼物"
+hide_action_bar_boost_group: 隐藏"助力群组"
+hide_action_bar_add_shortcut: 隐藏"添加到主屏幕"
+hide_action_bar_report: 隐藏"举报"
+hide_action_bar_clear_history: 隐藏"清除历史记录"
 gifts: 礼物与资金
 hide_bottom_gift_button: 隐藏输入框中的礼物按钮
 hide_gift_cards: 隐藏礼物卡片
@@ -49,7 +49,7 @@ hide_articles_editor: 隐藏文章编辑器
 simplified_articles_editor: 简化文章编辑器
 hide_todo_button: 隐藏待办清单
 ai_features_header: AI
-hide_ai_button: 隐藏“AI”按钮
+hide_ai_button: 隐藏"AI"按钮
 hide_ai_summarize: 隐藏摘要按钮
 sticker_hide_header: 隐藏...
 premium_emoji_settings_header: 自定义表情...
@@ -66,13 +66,13 @@ hide_group_stickers: 隐藏群组贴纸包
 hide_emoji_search: 隐藏分类标签
 emoji_search_info: 在搜索框中
 profile_buttons: 个人资料按钮
-hide_profile_actions_gift_button: 隐藏“赠送礼物”
-hide_profile_actions_stories_button: 隐藏“发布动态”按钮
-hide_profile_actions_stream_button: 隐藏“直播”/“视频聊天”按钮
-hide_profile_create_group_button: 隐藏“与…创建群组”按钮
+hide_profile_actions_gift_button: 隐藏"赠送礼物"
+hide_profile_actions_stories_button: 隐藏"发布动态"按钮
+hide_profile_actions_stream_button: 隐藏"直播/视频聊天"按钮
+hide_profile_create_group_button: 隐藏"与…创建群组"按钮
 profile_tabs: 个人资料标签页
-hide_stories_tab: 隐藏“动态”
-hide_gifts_tab: 隐藏“礼物”
+hide_stories_tab: 隐藏"动态"
+hide_gifts_tab: 隐藏"礼物"
 profile_appearance: 个人资料外观
 manage_reply_elements: 自定义回复外观
 hide_profile_background_emoji: 隐藏背景表情
@@ -94,7 +94,7 @@ hide_stars_rating: 隐藏星星评分
 premium_features_header: Premium 功能
 hide_premium_features: 隐藏 Premium 功能
 premium_features_info: 部分隐私设置、分组标签和聊天翻译
-hide_send_money: 隐藏“转账”
+hide_send_money: 隐藏"转账"
 github_repository: 源代码
 debug_logs_enabled: 已开启插件日志
 debug_logs_disabled: 已关闭插件日志

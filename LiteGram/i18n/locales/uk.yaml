@@ -11,33 +11,33 @@ forum_link: Форум
 translate_link: Переклад
 plugin_description: Прибирає платні та зайві функції з Telegram
 settings_options: Меню налаштувань
-hide_premium_row: «Telegram Premium»
-hide_stars_row: «Мої зірки»
-hide_wallet_row: «Гаманець»
-hide_business_row: «Telegram для бізнесу»
-hide_send_a_gift_row: «Надіслати подарунок»
-hide_help_section: Розділ «Допомога»
-hide_wallet: Приховати «Гаманець»
+hide_premium_row: '"Telegram Premium"'
+hide_stars_row: '"Мої зірки"'
+hide_wallet_row: '"Гаманець"'
+hide_business_row: '"Telegram для бізнесу"'
+hide_send_a_gift_row: '"Надіслати подарунок"'
+hide_help_section: Розділ "Допомога"
+hide_wallet: Приховати "Гаманець"
 drawer_options: Бічне меню
 manage_drawer_options: Налаштувати бічне меню
 chat_list: Список чатів
 hide_stories: Приховати історії
 hide_action_bar_status: Приховати статус
 hide_greeting_button: Приховати вітання Telegram Business
-greeting_info: Прибирає кнопку «встановив(ла) це повідомлення для всіх нових чатів» у порожніх чатах
+greeting_info: Прибирає кнопку "встановив(ла) це повідомлення для всіх нових чатів" у порожніх чатах
 hide_communities: Приховати спільноти
 hide_communities_default: Не приховувати
 hide_communities_all: Приховати повністю
 hide_communities_badges_only: Лише біля аватарки
 hide_communities_profile_only: Лише в профілі
 action_bar: Три крапки
-hide_action_bar_live_stream: Приховати «Розпочати трансляцію» та «Відеочат»
-hide_action_bar_archived_stories: Приховати «Архів історій»
-hide_action_bar_send_gift: Приховати «Надіслати подарунок»
-hide_action_bar_boost_group: Приховати «Підтримати групу»
-hide_action_bar_add_shortcut: Приховати «Додати на головний екран»
-hide_action_bar_report: Приховати «Поскаржитися»
-hide_action_bar_clear_history: Приховати «Очистити історію»
+hide_action_bar_live_stream: Приховати "Розпочати трансляцію" та "Відеочат"
+hide_action_bar_archived_stories: Приховати "Архів історій"
+hide_action_bar_send_gift: Приховати "Надіслати подарунок"
+hide_action_bar_boost_group: Приховати "Підтримати групу"
+hide_action_bar_add_shortcut: Приховати "Додати на головний екран"
+hide_action_bar_report: Приховати "Поскаржитися"
+hide_action_bar_clear_history: Приховати "Очистити історію"
 gifts: Подарунки та гроші
 hide_bottom_gift_button: Приховати кнопку подарунка в полі введення
 hide_gift_cards: Приховати картки подарунків
@@ -49,7 +49,7 @@ hide_articles_editor: Приховати редактор статей
 simplified_articles_editor: Спрощений редактор статей
 hide_todo_button: Приховати списки завдань
 ai_features_header: ШІ
-hide_ai_button: Приховати кнопку «AI»
+hide_ai_button: Приховати кнопку "AI"
 hide_ai_summarize: Приховати кнопку підсумку
 sticker_hide_header: Приховувати...
 premium_emoji_settings_header: Власні емодзі...
@@ -66,13 +66,13 @@ hide_group_stickers: Приховати набір наліпок групи
 hide_emoji_search: Приховати категорії
 emoji_search_info: У полі пошуку
 profile_buttons: Кнопки в профілі
-hide_profile_actions_gift_button: Приховати «Надіслати подарунок»
-hide_profile_actions_stories_button: Приховати кнопку «Нова історія»
-hide_profile_actions_stream_button: Приховати кнопку «Трансляція» / «Відеочат»
-hide_profile_create_group_button: Приховати «Створити групу з…»
+hide_profile_actions_gift_button: Приховати "Надіслати подарунок"
+hide_profile_actions_stories_button: Приховати кнопку "Нова історія"
+hide_profile_actions_stream_button: Приховати кнопку "Трансляція/Відеочат"
+hide_profile_create_group_button: Приховати "Створити групу з…"
 profile_tabs: Вкладки в профілі
-hide_stories_tab: Приховати «Історії»
-hide_gifts_tab: Приховати «Подарунки»
+hide_stories_tab: Приховати "Історії"
+hide_gifts_tab: Приховати "Подарунки"
 profile_appearance: Оформлення профілю
 manage_reply_elements: Налаштувати оформлення відповідей
 hide_profile_background_emoji: Приховати фонові емодзі
@@ -94,7 +94,7 @@ hide_stars_rating: Приховати рейтинг зірок
 premium_features_header: Преміум-функції
 hide_premium_features: Приховати преміум-функції
 premium_features_info: Частина налаштувань приватності, теги папок і переклад чатів
-hide_send_money: Приховати «Надіслати гроші»
+hide_send_money: Приховати "Надіслати гроші"
 github_repository: Вихідний код
 debug_logs_enabled: Логи плагіна увімкнено
 debug_logs_disabled: Логи плагіна вимкнено

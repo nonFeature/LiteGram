@@ -11,20 +11,20 @@ forum_link: Forum
 translate_link: Translate
 plugin_description: Make Telegram feel better
 settings_options: Settings Menu
-hide_premium_row: «Telegram Premium»
-hide_stars_row: «My Stars»
-hide_wallet_row: «Wallet»
-hide_business_row: «Telegram Business»
-hide_send_a_gift_row: «Send a Gift»
-hide_help_section: «Help» section
-hide_wallet: Hide «Wallet»
+hide_premium_row: '"Telegram Premium"'
+hide_stars_row: '"My Stars"'
+hide_wallet_row: '"Wallet"'
+hide_business_row: '"Telegram Business"'
+hide_send_a_gift_row: '"Send a Gift"'
+hide_help_section: '"Help" section'
+hide_wallet: Hide "Wallet"
 drawer_options: Side Menu
 manage_drawer_options: Manage Side Menu
 chat_list: Chat List
 hide_stories: Hide Stories
 hide_action_bar_status: Hide Status
 hide_greeting_button: Hide the Greeting
-greeting_info: Hides the «how?» prompt below the greeting (message or sticker) in empty chats
+greeting_info: Hides the "how?" prompt below the greeting (message or sticker) in empty chats
 hide_communities: Hide Communities
 hide_communities_default: Disable
 hide_communities_all: Both
@@ -49,7 +49,7 @@ hide_articles_editor: Hide the Articles Editor
 simplified_articles_editor: Simplified Articles Editor
 hide_todo_button: Hide To-Do Lists
 ai_features_header: AI
-hide_ai_button: Hide the «AI» button
+hide_ai_button: Hide the "AI" button
 hide_ai_summarize: Hide the Summarize Button
 sticker_hide_header: Hide...
 premium_emoji_settings_header: Custom Emoji...
@@ -67,8 +67,8 @@ hide_emoji_search: Hide categories
 emoji_search_info: In the search field
 profile_buttons: Profile buttons
 hide_profile_actions_gift_button: Hide "Send a Gift"
-hide_profile_actions_stories_button: Hide the «New Story» button
-hide_profile_actions_stream_button: Hide the «Live Stream» / «Video Chat» button
+hide_profile_actions_stories_button: Hide the "New Story" button
+hide_profile_actions_stream_button: Hide the "Live Stream/Video Chat" button
 hide_profile_create_group_button: Hide "Create Group with..."
 profile_tabs: Profile tabs
 hide_stories_tab: Hide "Stories"
@@ -94,7 +94,7 @@ hide_stars_rating: Hide the stars rating
 premium_features_header: Premium features
 hide_premium_features: Hide premium features
 premium_features_info: Some privacy settings, folder tags, and chat translation
-hide_send_money: Hide «Send Money»
+hide_send_money: Hide "Send Money"
 github_repository: Source Code
 debug_logs_enabled: Plugin logs enabled
 debug_logs_disabled: Plugin logs disabled
