@@ -42,12 +42,13 @@ def _on_simplified_articles_toggle(val: bool) -> None:
 def _chat_settings() -> list[Any]:
     settings: list[Any] = [
         Header(text=t("chat_list")),
-        Text(text=t("hide_stories"), link_alias=Keys.hide_stories, on_click=open_extera_tab(Keys.hide_stories), icon=resolve_icon("extera_outline")),
+        Text(text=t("hide_stories"), link_alias=Keys.hide_stories, on_click=open_extera_tab(Keys.hide_stories), icon=resolve_icon("extera_outline"), red=True),
         Text(
             text=t("hide_action_bar_status"),
             link_alias=Keys.hide_action_bar_status,
             on_click=open_extera_tab(Keys.hide_action_bar_status),
             icon=resolve_icon("extera_outline"),
+            red=True,
         ),
         Switch(text=t("hide_greeting_button"), key=Keys.hide_greeting_button, subtext=t("greeting_info")),
         Selector(
@@ -100,12 +101,7 @@ def _chat_settings() -> list[Any]:
     settings.append(Switch(text=t("hide_wallet"), key=Keys.hide_wallet_attach))
     settings.append(Switch(text=t("hide_send_money"), key=Keys.hide_chat_send_money))
     settings.append(
-        Text(
-            text=t("ai_features"),
-            link_alias=Keys.ai_features,
-            on_click=open_extera_tab(Keys.ai_features),
-            icon=resolve_icon("extera_outline"),
-        )
+        Text(text=t("ai_features"), link_alias=Keys.ai_features, on_click=open_extera_tab(Keys.ai_features), icon=resolve_icon("extera_outline"), red=True)
     )
 
     return settings
@@ -160,6 +156,7 @@ def _profile_settings() -> list[Any]:
             link_alias=Keys.reply_elements,
             on_click=open_extera_tab(Keys.reply_elements),
             icon=resolve_icon("extera_outline"),
+            red=True,
         ),
     ]
 
@@ -208,6 +205,7 @@ def _interface_settings() -> list[Any]:
             link_alias=Keys.drawer_options,
             on_click=open_extera_tab(Keys.drawer_options),
             icon=resolve_icon("extera_outline"),
+            red=True,
         ),
         Switch(text=t("hide_wallet"), key=Keys.hide_wallet_drawer),
         Header(text=t("premium_features_header")),
