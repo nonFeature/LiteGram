@@ -33,7 +33,6 @@ A highly customizable, modular plugin for [exteraGram](https://exteragram.app) b
 - **Custom Emoji Hiding**: Hides custom/premium emojis in keyboard panels, reactions, searches, and quick suggestions.
 - **Premium Stickers Hiding**: Hides premium-exclusive stickers from recent panels, search suggestions, and selector grids.
 - **Gift Buttons & Cards**: Hides the Gift icon from message input fields, gift presentation cards in chats, and channel giveaways.
-- **AI-Powered Tools**: Hides the entry field "AI" button and the premium chat summarization buttons.
 - **Business Greeting Prompts**: Hides the Telegram Business greeting button prompt ("User set this message for all new chats").
 
 ### ⚙️ Main Settings & Menus Cleanup

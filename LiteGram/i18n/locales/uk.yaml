@@ -48,9 +48,7 @@ chat_input: Поле введення / Меню вкладень
 hide_articles_editor: Приховати редактор статей
 simplified_articles_editor: Спрощений редактор статей
 hide_todo_button: Приховати списки завдань
-ai_features_header: ШІ
-hide_ai_button: Приховати кнопку "AI"
-hide_ai_summarize: Приховати кнопку підсумку
+ai_features: ШІ-функції
 sticker_hide_header: Приховувати...
 premium_emoji_settings_header: Власні емодзі...
 hide_premium_emoji_keyboard: У клавіатурі

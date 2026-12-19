@@ -48,9 +48,7 @@ chat_input: Attachment menu
 hide_articles_editor: Hide the Articles Editor
 simplified_articles_editor: Simplified Articles Editor
 hide_todo_button: Hide To-Do Lists
-ai_features_header: AI
-hide_ai_button: Hide the "AI" button
-hide_ai_summarize: Hide the Summarize Button
+ai_features: AI Features
 sticker_hide_header: Hide...
 premium_emoji_settings_header: Custom Emoji...
 hide_premium_emoji_keyboard: In the Keyboard

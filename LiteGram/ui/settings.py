@@ -39,12 +39,6 @@ def _on_simplified_articles_toggle(val: bool) -> None:
     dex_bridge.set_flag(Keys.simplified_articles_editor, val)
 
 
-def _on_hide_ai_button_toggle(val: bool) -> None:
-    plugin = LiteGramPlugin.get_instance()
-    plugin.set_setting(Keys.hide_ai_button, val, reload_settings=False)
-    dex_bridge.set_flag(Keys.hide_ai_button, val)
-
-
 def _chat_settings() -> list[Any]:
     settings: list[Any] = [
         Header(text=t("chat_list")),
@@ -105,24 +99,14 @@ def _chat_settings() -> list[Any]:
     settings.append(Switch(text=t("hide_todo_button"), key=Keys.hide_todo_button))
     settings.append(Switch(text=t("hide_wallet"), key=Keys.hide_wallet_attach))
     settings.append(Switch(text=t("hide_send_money"), key=Keys.hide_chat_send_money))
-
-    show_ai = False
-    try:
-        from hook_utils import find_class
-
-        if find_class("com.exteragram.messenger.ai.AiController") is not None:
-            show_ai = True
-    except Exception:
-        pass
-
-    if show_ai:
-        settings.extend(
-            [
-                Header(text=t("ai_features_header")),
-                Switch(text=t("hide_ai_button"), key=Keys.hide_ai_button, on_change=_on_hide_ai_button_toggle),
-                Switch(text=t("hide_ai_summarize"), key=Keys.hide_ai_summarize),
-            ]
+    settings.append(
+        Text(
+            text=t("ai_features"),
+            link_alias=Keys.ai_features,
+            on_click=open_extera_tab(Keys.ai_features),
+            icon=resolve_icon("extera_outline"),
         )
+    )
 
     return settings
 

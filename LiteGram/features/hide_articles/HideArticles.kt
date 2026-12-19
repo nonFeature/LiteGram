@@ -17,7 +17,6 @@ object HideArticlesHook {
 
     @Volatile @JvmStatic var hideArticlesEditor: Boolean = false
     @Volatile @JvmStatic var simplifiedArticlesEditor: Boolean = false
-    @Volatile @JvmStatic var hideAiButton: Boolean = false
 
     private val localUnhooks = ArrayList<XC_MethodHook.Unhook>()
 
@@ -34,7 +33,6 @@ object HideArticlesHook {
         when (name) {
             "hideArticlesEditor", "hide_articles_editor" -> hideArticlesEditor = enabled
             "simplifiedArticlesEditor", "simplified_articles_editor" -> simplifiedArticlesEditor = enabled
-            "hideAiButton", "hide_ai_button" -> hideAiButton = enabled
         }
     }
 
@@ -50,7 +48,6 @@ object HideArticlesHook {
         }
         hideArticlesEditor = false
         simplifiedArticlesEditor = false
-        hideAiButton = false
         buttonClass = null
         requiresPremiumDrawableClass = null
         aiButtonDrawableClass = null
@@ -188,7 +185,7 @@ object HideArticlesHook {
         if (exteraConfigClass != null) {
             hookAllMethods(exteraConfigClass, "getTelegramAiEditor", object : XC_MethodHook() {
                 override fun beforeHookedMethod(param: MethodHookParam) {
-                    if (hideAiButton || inRichEditorCreateView.get() == true) {
+                    if (inRichEditorCreateView.get() == true) {
                         param.setResult(false)
                     }
                 }

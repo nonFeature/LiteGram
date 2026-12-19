@@ -48,9 +48,7 @@ chat_input: 输入框 / 附件菜单
 hide_articles_editor: 隐藏文章编辑器
 simplified_articles_editor: 简化文章编辑器
 hide_todo_button: 隐藏待办清单
-ai_features_header: AI
-hide_ai_button: 隐藏"AI"按钮
-hide_ai_summarize: 隐藏摘要按钮
+ai_features: AI 功能
 sticker_hide_header: 隐藏...
 premium_emoji_settings_header: 自定义表情...
 hide_premium_emoji_keyboard: 在键盘中

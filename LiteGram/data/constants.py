@@ -94,8 +94,7 @@ class Keys:
     hide_todo_button = "hideTodoButton"
 
     # --- AI Features ---
-    hide_ai_button = "hideAiButton"
-    hide_ai_summarize = "hideAiSummarize"
+    ai_features = "aiFeatures"  # ETG
 
     # --- Action Bar ---
     hide_action_bar_live_stream = "hideActionBarLiveStream"

@@ -48,9 +48,7 @@ chat_input: Поле ввода/Меню вложений
 hide_articles_editor: Скрыть редактор статей
 simplified_articles_editor: Упрощённый редактор статей
 hide_todo_button: Скрыть списки задач
-ai_features_header: ИИ
-hide_ai_button: Скрыть кнопку "AI"
-hide_ai_summarize: Скрыть кнопку саммари
+ai_features: ИИ-функции
 sticker_hide_header: Скрывать...
 premium_emoji_settings_header: Кастомные эмодзи...
 hide_premium_emoji_keyboard: В клавиатуре
