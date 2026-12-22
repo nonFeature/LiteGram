@@ -41,7 +41,21 @@ def _on_simplified_articles_toggle(val: bool) -> None:
 
 def _chat_settings() -> list[Any]:
     settings: list[Any] = [
+        Text(text=t("ai_features"), link_alias=Keys.ai_features, on_click=open_extera_tab(Keys.ai_features), icon=resolve_icon("extera_outline"), red=True),
         Header(text=t("chat_list")),
+        *(
+            [
+                Text(
+                    text=t("feed_settings"),
+                    link_alias=Keys.feed_settings,
+                    on_click=open_extera_tab(Keys.feed_settings),
+                    icon=resolve_icon("extera_outline"),
+                    red=True,
+                )
+            ]
+            if is_version_at_least(13, 4, 6)
+            else []
+        ),
         Text(text=t("hide_stories"), link_alias=Keys.hide_stories, on_click=open_extera_tab(Keys.hide_stories), icon=resolve_icon("extera_outline"), red=True),
         Text(
             text=t("hide_action_bar_status"),
@@ -100,9 +114,6 @@ def _chat_settings() -> list[Any]:
     settings.append(Switch(text=t("hide_todo_button"), key=Keys.hide_todo_button))
     settings.append(Switch(text=t("hide_wallet"), key=Keys.hide_wallet_attach))
     settings.append(Switch(text=t("hide_send_money"), key=Keys.hide_chat_send_money))
-    settings.append(
-        Text(text=t("ai_features"), link_alias=Keys.ai_features, on_click=open_extera_tab(Keys.ai_features), icon=resolve_icon("extera_outline"), red=True)
-    )
 
     return settings
 

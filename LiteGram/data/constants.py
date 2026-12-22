@@ -95,6 +95,7 @@ class Keys:
 
     # --- AI Features ---
     ai_features = "aiFeatures"  # ETG
+    feed_settings = "feedTelegramNews"  # ETG
 
     # --- Action Bar ---
     hide_action_bar_live_stream = "hideActionBarLiveStream"
