@@ -31,13 +31,13 @@ hide_communities_all: Скрыть полностью
 hide_communities_badges_only: Только возле аватарки
 hide_communities_profile_only: Только в профиле
 action_bar: Три точки
-hide_action_bar_live_stream: Скрыть "Начать трансляцию" и "Видеочат"
-hide_action_bar_archived_stories: Скрыть "Архив историй"
-hide_action_bar_send_gift: Скрыть "Отправить подарок"
-hide_action_bar_boost_group: Скрыть "Голоса"
-hide_action_bar_add_shortcut: Скрыть "Создать ярлык"
-hide_action_bar_report: Скрыть "Пожаловаться"
-hide_action_bar_clear_history: Скрыть "Очистить историю"
+hide_action_bar_live_stream: '"Начать трансляцию" и "Видеочат"'
+hide_action_bar_archived_stories: '"Архив историй"'
+hide_action_bar_send_gift: '"Отправить подарок"'
+hide_action_bar_boost_group: '"Голоса"'
+hide_action_bar_add_shortcut: '"Создать ярлык"'
+hide_action_bar_report: '"Пожаловаться"'
+hide_action_bar_clear_history: '"Очистить историю"'
 gifts: Подарки и деньги
 hide_bottom_gift_button: Скрыть кнопку подарка в поле ввода
 hide_gift_cards: Скрыть карточки подарков
@@ -73,6 +73,8 @@ profile_tabs: Вкладки в профиле
 hide_stories_tab: Скрыть "Истории"
 hide_gifts_tab: Скрыть "Подарки"
 profile_appearance: Оформление профиля
+profile_badges: Значки и статус
+profile_info: Информация в профиле
 manage_reply_elements: Настроить оформление ответов
 hide_profile_background_emoji: Скрыть фоновые эмодзи
 hide_profile_pinned_gifts: Скрыть подарки вокруг аватара

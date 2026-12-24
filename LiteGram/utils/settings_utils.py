@@ -2,13 +2,16 @@ from collections.abc import Callable, Sequence
 from typing import Any
 
 from android.view import View
+from hook_utils import set_private_field
+from java import jint
 from org.telegram.messenger import R as R_tg  # ty: ignore
 from ui.bulletin import BulletinHelper
-from ui.settings import Selector as BaseSelector, Switch as BaseSwitch
+from ui.settings import Divider, Header, Selector as BaseSelector, Switch as BaseSwitch, Text
 
 from LiteGram.i18n.i18n import t
 from LiteGram.main import LiteGramPlugin
-from LiteGram.utils.extera_utils import open_extera_setting
+from LiteGram.utils.extera_utils import open_extera_setting, resolve_icon
+from LiteGram.utils.log_utils import log_debug
 from LiteGram.utils.utils import open_url, restart_app
 
 
@@ -194,6 +197,102 @@ def open_extera_tab(tab_name: str) -> Callable[[View], None]:
         open_extera_setting(tab_name)
 
     return callback
+
+
+def link_preview_row(key: str, text: str, value: str, icon: str, url: str) -> Any:
+    from org.telegram.ui.Components import UItem  # ty: ignore
+    from ui.settings import Custom  # ty: ignore[unresolved-import]
+
+    try:
+        icon_res = getattr(R_tg.drawable, resolve_icon(icon), 0)
+        row_id = _stable_row_id(key)
+        item = None
+        try:
+            item = UItem.asButton(jint(row_id), jint(icon_res), text, value)
+        except Exception:
+            item = UItem.asButton(jint(row_id), jint(icon_res), text)
+            try:
+                item.textValue = value
+            except Exception:
+                try:
+                    set_private_field(item, "textValue", value)
+                except Exception:
+                    pass
+        if item is not None:
+            return Custom(
+                item=item,
+                on_click=open_url_view(url),
+                link_alias=key,
+            )
+    except Exception as e:
+        log_debug("UI", f"link_preview_row fallback for {key}: {e}")
+    return Text(text=text, subtext=value, icon=icon, on_click=open_url_view(url), link_alias=key)  # ty: ignore[unknown-argument]
+
+
+def _is_divider_item(item: Any) -> bool:
+    if isinstance(item, Divider):
+        return True
+    if isinstance(item, dict):
+        return item.get("type") == "divider"
+    return getattr(item, "type", None) == "divider"
+
+
+def _is_header_item(item: Any) -> bool:
+    if isinstance(item, Header):
+        return True
+    if isinstance(item, dict):
+        return item.get("type") == "header"
+    return getattr(item, "type", None) == "header"
+
+
+def _get_item_text(item: Any) -> str | None:
+    if isinstance(item, dict):
+        return item.get("text")
+    return getattr(item, "text", None)
+
+
+def _get_item_subtext(item: Any) -> str | None:
+    if isinstance(item, dict):
+        return item.get("subtext")
+    return getattr(item, "subtext", None)
+
+
+def _clear_item_subtext(item: Any) -> bool:
+    if isinstance(item, dict):
+        item["subtext"] = None
+        return True
+    try:
+        item.subtext = None
+        return True
+    except Exception:
+        return False
+
+
+def normalize_settings_dividers(items: Sequence[Any]) -> list[Any]:
+    result: list[Any] = []
+    for item in items:
+        if _is_header_item(item) and result and not _is_divider_item(result[-1]):
+            result.append(Divider())
+        if _is_divider_item(item) and not _get_item_text(item) and result and _is_divider_item(result[-1]):
+            continue
+        result.append(item)
+
+    i = 0
+    while i < len(result) - 1:
+        current = result[i]
+        nxt = result[i + 1]
+        if not _is_divider_item(current) and _is_divider_item(nxt):
+            subtext = _get_item_subtext(current)
+            divider_text = _get_item_text(nxt)
+            if subtext and not divider_text:
+                if _clear_item_subtext(current):
+                    result[i + 1] = Divider(text=subtext)
+        i += 1
+
+    while result and _is_divider_item(result[-1]) and not _get_item_text(result[-1]):
+        result.pop()
+
+    return result
 
 
 def open_url_view(url: str) -> Callable[[View], None]:

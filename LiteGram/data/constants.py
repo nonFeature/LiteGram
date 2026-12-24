@@ -2,6 +2,10 @@ GITHUB_URL = "https://github.com/nonFeature/LiteGram"
 CHANNEL_URL = "https://t.me/nonPlugins"
 FORUM_URL = "https://t.me/nonForum"
 TR_URL = "https://simplelocalize.io/community/?id=875374bde2f94aba99924a092317b3cc"
+CHANNEL_PREVIEW = "@nonPlugins"
+FORUM_PREVIEW = "@nonForum"
+TR_PREVIEW = "SimpleLocalize"
+GITHUB_PREVIEW = "GitHub"
 WALLET_BOT_ID = 1985737506
 
 
@@ -131,5 +135,15 @@ class Keys:
         (hide_help_section, "hide_help_section"),
     )
 
+    ACTION_BAR_ROWS = (
+        (hide_action_bar_live_stream, "hide_action_bar_live_stream"),
+        (hide_action_bar_archived_stories, "hide_action_bar_archived_stories"),
+        (hide_action_bar_send_gift, "hide_action_bar_send_gift"),
+        (hide_action_bar_boost_group, "hide_action_bar_boost_group"),
+        (hide_action_bar_add_shortcut, "hide_action_bar_add_shortcut"),
+        (hide_action_bar_report, "hide_action_bar_report"),
+        (hide_action_bar_clear_history, "hide_action_bar_clear_history"),
+    )
+
     # --- Keys edited via the checkbox sheets (stored as bool) ---
-    HIDE_GROUP_KEYS = tuple(key for key, _ in SETTINGS_OPTION_ROWS + PREMIUM_EMOJI_ROWS + PREMIUM_STICKERS_ROWS)
+    HIDE_GROUP_KEYS = tuple(key for key, _ in SETTINGS_OPTION_ROWS + PREMIUM_EMOJI_ROWS + PREMIUM_STICKERS_ROWS + ACTION_BAR_ROWS)

@@ -31,13 +31,13 @@ hide_communities_all: Приховати повністю
 hide_communities_badges_only: Лише біля аватарки
 hide_communities_profile_only: Лише в профілі
 action_bar: Три крапки
-hide_action_bar_live_stream: Приховати "Розпочати трансляцію" та "Відеочат"
-hide_action_bar_archived_stories: Приховати "Архів історій"
-hide_action_bar_send_gift: Приховати "Надіслати подарунок"
-hide_action_bar_boost_group: Приховати "Підтримати групу"
-hide_action_bar_add_shortcut: Приховати "Додати на головний екран"
-hide_action_bar_report: Приховати "Поскаржитися"
-hide_action_bar_clear_history: Приховати "Очистити історію"
+hide_action_bar_live_stream: '"Розпочати трансляцію" та "Відеочат"'
+hide_action_bar_archived_stories: '"Архів історій"'
+hide_action_bar_send_gift: '"Надіслати подарунок"'
+hide_action_bar_boost_group: '"Підтримати групу"'
+hide_action_bar_add_shortcut: '"Додати на головний екран"'
+hide_action_bar_report: '"Поскаржитися"'
+hide_action_bar_clear_history: '"Очистити історію"'
 gifts: Подарунки та гроші
 hide_bottom_gift_button: Приховати кнопку подарунка в полі введення
 hide_gift_cards: Приховати картки подарунків
@@ -73,6 +73,8 @@ profile_tabs: Вкладки в профілі
 hide_stories_tab: Приховати "Історії"
 hide_gifts_tab: Приховати "Подарунки"
 profile_appearance: Оформлення профілю
+profile_badges: Значки та статус
+profile_info: Інформація в профілі
 manage_reply_elements: Налаштувати оформлення відповідей
 hide_profile_background_emoji: Приховати фонові емодзі
 hide_profile_pinned_gifts: Приховати подарунки навколо аватара

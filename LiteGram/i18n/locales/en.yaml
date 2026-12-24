@@ -31,13 +31,13 @@ hide_communities_all: Both
 hide_communities_badges_only: Only Avatar
 hide_communities_profile_only: Profile
 action_bar: Three-dot Menu
-hide_action_bar_live_stream: Hide "Start Live Stream" and "Video Chat"
-hide_action_bar_archived_stories: Hide "Archived Stories"
-hide_action_bar_send_gift: Hide "Send a Gift"
-hide_action_bar_boost_group: Hide "Boost Group"
-hide_action_bar_add_shortcut: Hide "Add to Home Screen"
-hide_action_bar_report: Hide "Report"
-hide_action_bar_clear_history: Hide "Clear History"
+hide_action_bar_live_stream: '"Start Live Stream" and "Video Chat"'
+hide_action_bar_archived_stories: '"Archived Stories"'
+hide_action_bar_send_gift: '"Send a Gift"'
+hide_action_bar_boost_group: '"Boost Group"'
+hide_action_bar_add_shortcut: '"Add to Home Screen"'
+hide_action_bar_report: '"Report"'
+hide_action_bar_clear_history: '"Clear History"'
 gifts: Gifts and Money
 hide_bottom_gift_button: Hide Gift Input Button
 hide_gift_cards: Hide Gift Cards
@@ -73,6 +73,8 @@ profile_tabs: Profile tabs
 hide_stories_tab: Hide "Stories"
 hide_gifts_tab: Hide "Gifts"
 profile_appearance: Profile Appearance
+profile_badges: Badges and Status
+profile_info: Profile Info
 manage_reply_elements: Customize reply appearance
 hide_profile_background_emoji: Hide background emoji
 hide_profile_pinned_gifts: Hide gifts around the avatar
