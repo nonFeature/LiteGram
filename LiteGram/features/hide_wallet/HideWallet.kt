@@ -9,7 +9,6 @@ import non.feature.litegram.core.ReflectionCache
 /**
  * Wallet hiding — one switch per surface:
  * - hideWalletRow         -> settings list row (SettingsActivity.addWalletItem)
- * - hideWalletDrawer      -> side menu WALLET entry + wallet bot in the drawer bots section
  * - hideWalletAttach      -> chat attachment panel: wallet bot + "Money" (send Gram) button
  * - hideProfileBalance    -> balance view / wallet card / revenue rows in profiles
  * - hideProfileSendMoney  -> "Send Money" in profile (3-dots menu + wallet card dialog)
@@ -28,7 +27,6 @@ object HideWalletHook {
     const val WALLET_AVAILABLE_KEY = "wallet_available"
 
     @Volatile @JvmStatic var hideWalletRow: Boolean = false
-    @Volatile @JvmStatic var hideWalletDrawer: Boolean = false
     @Volatile @JvmStatic var hideWalletAttach: Boolean = false
     @Volatile @JvmStatic var hideProfileBalance: Boolean = false
     @Volatile @JvmStatic var hideProfileSendMoney: Boolean = false
@@ -40,7 +38,6 @@ object HideWalletHook {
     fun setFlag(name: String, enabled: Boolean) {
         when (name) {
             "hideWalletRow", "hide_wallet_row" -> hideWalletRow = enabled
-            "hideWalletDrawer", "hide_wallet_drawer" -> hideWalletDrawer = enabled
             "hideWalletAttach", "hide_wallet_attach" -> hideWalletAttach = enabled
             "hideProfileBalance", "hide_profile_balance" -> hideProfileBalance = enabled
             "hideProfileSendMoney", "hide_profile_send_money" -> hideProfileSendMoney = enabled
@@ -60,7 +57,6 @@ object HideWalletHook {
         }
 
         hideWalletRow = false
-        hideWalletDrawer = false
         hideWalletAttach = false
         hideProfileBalance = false
         hideProfileSendMoney = false
@@ -136,39 +132,7 @@ object HideWalletHook {
             }, unhooksList)
         }
 
-        // 2. Drawer bots section: purge the wallet bot from the list MainMenuHelper builds
-        // 13.2.x moved it from utils.chats to drawer
-        val mainMenuHelperClass = ReflectionCache.findClass("com.exteragram.messenger.drawer.MainMenuHelper", cl)
-            ?: ReflectionCache.findClass("com.exteragram.messenger.utils.chats.MainMenuHelper", cl)
-        if (mainMenuHelperClass != null) {
-            hookAllMethods(mainMenuHelperClass, "getAttachMenuBotItems", object : XC_MethodHook(120) {
-                override fun afterHookedMethod(param: MethodHookParam) {
-                    if (!hideWalletDrawer) return
-                    val list = param.result as? MutableList<*> ?: return
-                    val it = list.iterator()
-                    while (it.hasNext()) {
-                        val item = it.next() ?: continue
-                        try {
-                            val botField = try {
-                                ReflectionCache.getField(item.javaClass, "bot")?.get(item)
-                            } catch (_: Throwable) {
-                                null
-                            }
-                            val bot = botField ?: try {
-                                ReflectionCache.getMethod(item.javaClass, "bot")?.invoke(item)
-                            } catch (_: Throwable) {
-                                null
-                            }
-                            if (isWalletBot(bot)) {
-                                it.remove()
-                            }
-                        } catch (_: Throwable) {}
-                    }
-                }
-            }, unhooksList)
-        }
-
-        // 3. Chat attachment panel: wallet bot shortcut (display-time filter per bot)
+        // 2. Chat attachment panel: wallet bot shortcut (display-time filter per bot)
         val mediaDataControllerClass = ReflectionCache.findClass("org.telegram.messenger.MediaDataController", cl)
         if (mediaDataControllerClass != null) {
             hookAllMethods(mediaDataControllerClass, "canShowAttachMenuBot", object : XC_MethodHook(120) {
@@ -181,12 +145,12 @@ object HideWalletHook {
             }, unhooksList)
         }
 
-        // 4. Per-surface answers for config.wallet_available
+        // 3. Per-surface answers for config.wallet_available
         // <= 13.2.x: AppGlobalConfig$ConfigBoolean.get(), handler.name holds the key
         // 13.4.x+:   org.telegram.utils.server.config.ConfigBooleanImpl.get(), ConfigEntry.key holds it
         val walletConfigHook = object : XC_MethodHook(120) {
             override fun beforeHookedMethod(param: MethodHookParam) {
-                if (!hideWalletAttach && !hideWalletDrawer && !hideProfileSendMoney && !hideChatSendMoney) return
+                if (!hideWalletAttach && !hideProfileSendMoney && !hideChatSendMoney) return
                 try {
                     if (!isWalletAvailableConfig(param.thisObject)) return
                     val caller = nearestCaller(Thread.currentThread().stackTrace) ?: return
@@ -204,11 +168,6 @@ object HideWalletHook {
                             caller.startsWith("org.telegram.ui.Wallet.ProfileWalletCardDialog") -> {
                             if (hideProfileSendMoney) param.result = false
                         }
-                        // side menu WALLET entry (MainMenuHelper.resolveMenuItem)
-                        caller.startsWith("com.exteragram.messenger.utils.chats.MainMenuHelper") ||
-                            caller.startsWith("com.exteragram.messenger.drawer.MainMenuHelper") -> {
-                            if (hideWalletDrawer) param.result = false
-                        }
                     }
                 } catch (_: Throwable) {}
             }
@@ -223,7 +182,7 @@ object HideWalletHook {
             }
         }
 
-        // 5. Profile: hide the balance pill only, nothing else.
+        // 4. Profile: hide the balance pill only, nothing else.
         // wallet_card is nulled just for the duration of updateRows*/createView so
         // hasBalance computes false natively (no flicker, no reserved space), then
         // restored — the wallet card dialog and revenue rows stay untouched.

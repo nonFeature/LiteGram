@@ -216,7 +216,6 @@ def _interface_settings() -> list[Any]:
         *hide_group_rows("settings_menu_group", t("settings_options"), SETTINGS_OPTION_ROWS),
         Divider(),
         Header(text=t("drawer_options")),
-        Switch(text=t("hide_wallet"), key=Keys.hide_wallet_drawer),
         Text(
             text=t("manage_drawer_options"),
             link_alias=Keys.drawer_options,

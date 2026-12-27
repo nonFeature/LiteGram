@@ -113,7 +113,6 @@ class LiteGramPlugin(BasePlugin):
             Keys.hide_action_bar_boost_group,
             Keys.hide_premium_features,
             Keys.hide_wallet_row,
-            Keys.hide_wallet_drawer,
             Keys.hide_wallet_attach,
             Keys.hide_profile_balance,
             Keys.hide_profile_send_money,

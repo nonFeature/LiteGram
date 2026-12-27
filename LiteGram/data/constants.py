@@ -21,7 +21,6 @@ class Keys:
     hide_help_section = "hideHelpSection"
 
     # --- Wallet / Money Features Hiding ---
-    hide_wallet_drawer = "hideWalletDrawer"
     hide_wallet_attach = "hideWalletAttach"
     hide_profile_balance = "hideProfileBalance"
     hide_profile_send_money = "hideProfileSendMoney"
