@@ -18,10 +18,14 @@ import non.feature.litegram.core.ReflectionCache
  * exteragram gates most wallet UI on config.wallet_available. The ConfigBoolean.get hook
  * answers it per-surface: the caller is identified by the innermost app frame in the
  * stack, so each switch kills exactly its own entry points.
+ *
+ * The config value lives in AppGlobalConfig$ConfigBoolean up to 13.2.x and in
+ * org.telegram.utils.server.config.ConfigBooleanImpl (key field from ConfigEntry) from 13.4.x.
  */
 object HideWalletHook {
 
     const val WALLET_BOT_ID = 1985737506L
+    const val WALLET_AVAILABLE_KEY = "wallet_available"
 
     @Volatile @JvmStatic var hideWalletRow: Boolean = false
     @Volatile @JvmStatic var hideWalletDrawer: Boolean = false
@@ -91,6 +95,22 @@ object HideWalletHook {
         }
     }
 
+    /** True when the ConfigBoolean instance is the wallet_available flag (old and new config layouts). */
+    private fun isWalletAvailableConfig(obj: Any?): Boolean {
+        obj ?: return false
+        return try {
+            // <= 13.2.x: AppGlobalConfig$ConfigBoolean wraps ConfigBoolean$Internal (name field)
+            val handler = ReflectionCache.getField(obj.javaClass, "handler")?.get(obj)
+            if (handler != null) {
+                return ReflectionCache.getField(handler.javaClass, "name")?.get(handler)?.toString() == WALLET_AVAILABLE_KEY
+            }
+            // 13.4.x+: ConfigBooleanImpl extends ConfigEntry (key field)
+            ReflectionCache.getField(obj.javaClass, "key")?.get(obj)?.toString() == WALLET_AVAILABLE_KEY
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
     /** Innermost app frame of the stack — the class that actually reads the config value. */
     private fun nearestCaller(stack: Array<StackTraceElement>): String? {
         for (el in stack) {
@@ -117,7 +137,9 @@ object HideWalletHook {
         }
 
         // 2. Drawer bots section: purge the wallet bot from the list MainMenuHelper builds
-        val mainMenuHelperClass = ReflectionCache.findClass("com.exteragram.messenger.utils.chats.MainMenuHelper", cl)
+        // 13.2.x moved it from utils.chats to drawer
+        val mainMenuHelperClass = ReflectionCache.findClass("com.exteragram.messenger.drawer.MainMenuHelper", cl)
+            ?: ReflectionCache.findClass("com.exteragram.messenger.utils.chats.MainMenuHelper", cl)
         if (mainMenuHelperClass != null) {
             hookAllMethods(mainMenuHelperClass, "getAttachMenuBotItems", object : XC_MethodHook(120) {
                 override fun afterHookedMethod(param: MethodHookParam) {
@@ -160,41 +182,45 @@ object HideWalletHook {
         }
 
         // 4. Per-surface answers for config.wallet_available
-        val configBooleanClass = ReflectionCache.findClass("org.telegram.messenger.AppGlobalConfig\$ConfigBoolean", cl)
-        if (configBooleanClass != null) {
-            val handlerField = ReflectionCache.getField(configBooleanClass, "handler")
-            val handlerClass = ReflectionCache.findClass("org.telegram.messenger.AppGlobalConfig\$ConfigBoolean\$Internal", cl)
-            val nameField = if (handlerClass != null) ReflectionCache.getField(handlerClass, "name") else null
-
-            hookAllMethods(configBooleanClass, "get", object : XC_MethodHook(120) {
-                override fun beforeHookedMethod(param: MethodHookParam) {
-                    if (!hideWalletDrawer && !hideProfileSendMoney && !hideChatSendMoney) return
-                    try {
-                        val handler = handlerField?.get(param.thisObject) ?: return
-                        if (nameField?.get(handler)?.toString() != "wallet_available") return
-                        val caller = nearestCaller(Thread.currentThread().stackTrace) ?: return
-                        when {
-                            // message context menu (id 117) + TON address sheet
-                            caller.startsWith("org.telegram.ui.ChatActivity") -> {
-                                if (hideChatSendMoney) param.result = false
-                            }
-                            // attach panel "Money" button (ChatAttachAlert$ButtonsAdapter) — belongs to the attach surface
-                            caller.startsWith("org.telegram.ui.Components.ChatAttachAlert") -> {
-                                if (hideWalletAttach) param.result = false
-                            }
-                            // profile 3-dots subitem, wallet card dialog "Send Money" button
-                            caller.startsWith("org.telegram.ui.ProfileActivity") ||
-                                caller.startsWith("org.telegram.ui.Wallet.ProfileWalletCardDialog") -> {
-                                if (hideProfileSendMoney) param.result = false
-                            }
-                            // side menu WALLET entry (MainMenuHelper.resolveMenuItem)
-                            caller.startsWith("com.exteragram.messenger.utils.chats.MainMenuHelper") -> {
-                                if (hideWalletDrawer) param.result = false
-                            }
+        // <= 13.2.x: AppGlobalConfig$ConfigBoolean.get(), handler.name holds the key
+        // 13.4.x+:   org.telegram.utils.server.config.ConfigBooleanImpl.get(), ConfigEntry.key holds it
+        val walletConfigHook = object : XC_MethodHook(120) {
+            override fun beforeHookedMethod(param: MethodHookParam) {
+                if (!hideWalletAttach && !hideWalletDrawer && !hideProfileSendMoney && !hideChatSendMoney) return
+                try {
+                    if (!isWalletAvailableConfig(param.thisObject)) return
+                    val caller = nearestCaller(Thread.currentThread().stackTrace) ?: return
+                    when {
+                        // message context menu (id 117) + TON address sheet
+                        caller.startsWith("org.telegram.ui.ChatActivity") -> {
+                            if (hideChatSendMoney) param.result = false
                         }
-                    } catch (_: Throwable) {}
-                }
-            }, unhooksList)
+                        // attach panel "Money" button (ChatAttachAlert$ButtonsAdapter) — belongs to the attach surface
+                        caller.startsWith("org.telegram.ui.Components.ChatAttachAlert") -> {
+                            if (hideWalletAttach) param.result = false
+                        }
+                        // profile 3-dots subitem, wallet card dialog "Send Money" button
+                        caller.startsWith("org.telegram.ui.ProfileActivity") ||
+                            caller.startsWith("org.telegram.ui.Wallet.ProfileWalletCardDialog") -> {
+                            if (hideProfileSendMoney) param.result = false
+                        }
+                        // side menu WALLET entry (MainMenuHelper.resolveMenuItem)
+                        caller.startsWith("com.exteragram.messenger.utils.chats.MainMenuHelper") ||
+                            caller.startsWith("com.exteragram.messenger.drawer.MainMenuHelper") -> {
+                            if (hideWalletDrawer) param.result = false
+                        }
+                    }
+                } catch (_: Throwable) {}
+            }
+        }
+        for (className in arrayOf(
+            "org.telegram.messenger.AppGlobalConfig\$ConfigBoolean",
+            "org.telegram.utils.server.config.ConfigBooleanImpl"
+        )) {
+            val configBooleanClass = ReflectionCache.findClass(className, cl)
+            if (configBooleanClass != null) {
+                hookAllMethods(configBooleanClass, "get", walletConfigHook, unhooksList)
+            }
         }
 
         // 5. Profile: hide the balance pill only, nothing else.
