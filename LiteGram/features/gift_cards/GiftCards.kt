@@ -161,10 +161,11 @@ object GiftCardsHook {
         val cls = item.javaClass
         if (hiddenActionAndMediaClasses.contains(cls)) return true
         val name = cls.name
-        if (name.startsWith("org.telegram.tgnet.TLRPC\$TL_messageActionGift") ||
-            name.startsWith("org.telegram.tgnet.TLRPC\$TL_messageActionStarGift") ||
-            name.startsWith("org.telegram.tgnet.TLRPC\$TL_messageMediaGift") ||
-            name.startsWith("org.telegram.tgnet.TLRPC\$TL_messageMediaStarGift")
+        // <= 13.4.x: TLRPC$TL_messageActionGift*, 13.5.0+: tlgen.TLGen_MessageAction_messageActionGift*
+        if (name.contains("messageActionGift") ||
+            name.contains("messageActionStarGift") ||
+            name.contains("messageMediaGift") ||
+            name.contains("messageMediaStarGift")
         ) {
             hiddenActionAndMediaClasses.add(cls)
             return true

@@ -74,31 +74,46 @@ object MediaLayoutHook {
         } catch (_: Throwable) {}
     }
 
-    private fun removeGifts(obj: Any?, tabGiftsClass: Class<*>?) {
+    /** Profile tab type: a TLRPC class up to 13.4.x, a constant of the TLGen_ProfileTab enum from 13.5.0. */
+    private fun findProfileTab(cl: ClassLoader, name: String): Any? {
+        ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$TL_$name", cl)?.let { return it }
+        val tabClass = ReflectionCache.findClass("org.telegram.tlgen.TLGen_ProfileTab", cl)
+        return try {
+            ReflectionCache.getField(tabClass, name)?.get(null)
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    private fun isProfileTab(tab: Any, expected: Any): Boolean {
+        return if (expected is Class<*>) expected.isInstance(tab) else tab === expected
+    }
+
+    private fun removeGifts(obj: Any?, giftsTab: Any?) {
         if (obj == null) return
         try {
             val clazz = obj.javaClass
             ReflectionCache.getField(clazz, "stargifts_count")?.setInt(obj, 0)
             val mainTabField = ReflectionCache.getField(clazz, "main_tab")
-            if (mainTabField != null && tabGiftsClass != null) {
+            if (mainTabField != null && giftsTab != null) {
                 val mainTab = mainTabField.get(obj)
-                if (mainTab != null && tabGiftsClass.isInstance(mainTab)) {
+                if (mainTab != null && isProfileTab(mainTab, giftsTab)) {
                     mainTabField.set(obj, null)
                 }
             }
         } catch (_: Throwable) {}
     }
 
-    private fun removeStories(obj: Any?, tabPostsClass: Class<*>?) {
+    private fun removeStories(obj: Any?, postsTab: Any?) {
         if (obj == null) return
         try {
             val clazz = obj.javaClass
             ReflectionCache.getField(clazz, "stories_pinned_available")?.setBoolean(obj, false)
             ReflectionCache.getField(clazz, "stories")?.set(obj, null)
             val mainTabField = ReflectionCache.getField(clazz, "main_tab")
-            if (mainTabField != null && tabPostsClass != null) {
+            if (mainTabField != null && postsTab != null) {
                 val mainTab = mainTabField.get(obj)
-                if (mainTab != null && tabPostsClass.isInstance(mainTab)) {
+                if (mainTab != null && isProfileTab(mainTab, postsTab)) {
                     mainTabField.set(obj, null)
                 }
             }
@@ -265,8 +280,8 @@ object MediaLayoutHook {
     fun init(cl: ClassLoader, unhooksList: MutableList<XC_MethodHook.Unhook> = localUnhooks) {
         val sharedMediaLayoutClass = ReflectionCache.findClass("org.telegram.ui.Components.SharedMediaLayout", cl)
         val profileStoriesTabsClass = ReflectionCache.findClass("org.telegram.ui.ProfileStoriesCollectionTabs", cl)
-        val tabGiftsClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$TL_profileTabGifts", cl)
-        val tabPostsClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$TL_profileTabPosts", cl)
+        val giftsTab = findProfileTab(cl, "profileTabGifts")
+        val postsTab = findProfileTab(cl, "profileTabPosts")
 
         if (sharedMediaLayoutClass != null) {
             val infoField = ReflectionCache.getField(sharedMediaLayoutClass, "info")
@@ -309,12 +324,12 @@ object MediaLayoutHook {
                     val userInfo = if (args.size > 6) args[6] else null
 
                     if (hideGiftsTab) {
-                        removeGifts(chatInfo, tabGiftsClass)
-                        removeGifts(userInfo, tabGiftsClass)
+                        removeGifts(chatInfo, giftsTab)
+                        removeGifts(userInfo, giftsTab)
                     }
                     if (hideStoriesTab) {
-                        removeStories(chatInfo, tabPostsClass)
-                        removeStories(userInfo, tabPostsClass)
+                        removeStories(chatInfo, postsTab)
+                        removeStories(userInfo, postsTab)
                     }
                 }
 
@@ -333,12 +348,12 @@ object MediaLayoutHook {
                     val userInfo = userInfoField?.get(instance)
 
                     if (hideGiftsTab) {
-                        removeGifts(chatInfo, tabGiftsClass)
-                        removeGifts(userInfo, tabGiftsClass)
+                        removeGifts(chatInfo, giftsTab)
+                        removeGifts(userInfo, giftsTab)
                     }
                     if (hideStoriesTab) {
-                        removeStories(chatInfo, tabPostsClass)
-                        removeStories(userInfo, tabPostsClass)
+                        removeStories(chatInfo, postsTab)
+                        removeStories(userInfo, postsTab)
                     }
                 }
 
@@ -355,8 +370,8 @@ object MediaLayoutHook {
                     val args = param.args ?: return
                     if (args.isEmpty()) return
                     val infoObj = args[0]
-                    if (hideGiftsTab) removeGifts(infoObj, tabGiftsClass)
-                    if (hideStoriesTab) removeStories(infoObj, tabPostsClass)
+                    if (hideGiftsTab) removeGifts(infoObj, giftsTab)
+                    if (hideStoriesTab) removeStories(infoObj, postsTab)
                 }
             }
             hookAllMethods(sharedMediaLayoutClass, "setChatInfo", setInfoHook, unhooksList)

@@ -98,7 +98,7 @@ object StarReactionHook {
 
         val messageReactionsClass = ReflectionCache.findClass(
             "org.telegram.tgnet.TLRPC\$TL_messageReactions", cl
-        ) ?: ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$MessageReactions", cl)
+        ) ?: ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$MessageReactions", "org.telegram.tlgen.TLGen_MessageReactions")
         if (messageReactionsClass != null) {
             resultsField = ReflectionCache.getField(messageReactionsClass, "results")
         }

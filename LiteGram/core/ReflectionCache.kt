@@ -27,6 +27,14 @@ object ReflectionCache {
         return loaded
     }
 
+    /** First class that exists: TL types moved from TLRPC to org.telegram.tlgen in 13.5.0. */
+    fun findFirstClass(cl: ClassLoader, vararg names: String): Class<*>? {
+        for (name in names) {
+            findClass(name, cl)?.let { return it }
+        }
+        return null
+    }
+
     fun getField(clazz: Class<*>?, fieldName: String): Field? {
         if (clazz == null) return null
         val key = clazz.name + "#" + fieldName

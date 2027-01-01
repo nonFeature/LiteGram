@@ -358,11 +358,11 @@ object PremiumBadgeHook {
 
     @JvmStatic
     fun init(cl: ClassLoader, unhooksList: MutableList<XC_MethodHook.Unhook> = localUnhooks) {
-        userClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$User", cl)
+        userClass = ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$User", "org.telegram.tlgen.TLGen_User")
         if (userClass != null) {
             userVerifiedField = ReflectionCache.getField(userClass, "verified")
         }
-        chatClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$Chat", cl)
+        chatClass = ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$Chat", "org.telegram.tlgen.TLGen_Chat")
         if (chatClass != null) {
             chatVerifiedField = ReflectionCache.getField(chatClass, "verified")
         }

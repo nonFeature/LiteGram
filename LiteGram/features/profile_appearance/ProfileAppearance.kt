@@ -193,7 +193,7 @@ object ProfileAppearanceHook {
             hookAllMethods(dialogObjectClass, "getBotVerificationIcon", object : XC_MethodHook(120) {
                 override fun beforeHookedMethod(param: MethodHookParam) {
                     if (hideBotVerification) {
-                        param.setResult(0)
+                        param.setResult(0L)
                     }
                 }
             }, unhooksList)
@@ -208,7 +208,7 @@ object ProfileAppearanceHook {
         }
 
         val profileActivityClass = ReflectionCache.findClass("org.telegram.ui.ProfileActivity", cl)
-        val userFullClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$UserFull", cl)
+        val userFullClass = ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$UserFull", "org.telegram.tlgen.TLGen_UserFull")
         val savedMusicField = if (userFullClass != null) ReflectionCache.getField(userFullClass, "saved_music") else null
         val businessWorkHoursField = if (userFullClass != null) ReflectionCache.getField(userFullClass, "business_work_hours") else null
         val businessLocationField = if (userFullClass != null) ReflectionCache.getField(userFullClass, "business_location") else null
@@ -266,7 +266,7 @@ object ProfileAppearanceHook {
         if (chatActivityClass != null) {
             val userInfoField = ReflectionCache.getField(chatActivityClass, "userInfo")
             val chatInfoField = ReflectionCache.getField(chatActivityClass, "chatInfo")
-            val chatFullClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$ChatFull", cl)
+            val chatFullClass = ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$ChatFull", "org.telegram.tlgen.TLGen_ChatFull")
             val userBotVerificationField = if (userFullClass != null) ReflectionCache.getField(userFullClass, "bot_verification") else null
             val chatBotVerificationField = if (chatFullClass != null) ReflectionCache.getField(chatFullClass, "bot_verification") else null
 

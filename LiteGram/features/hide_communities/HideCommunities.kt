@@ -144,8 +144,8 @@ object HideCommunitiesHook {
 
     @JvmStatic
     fun init(cl: ClassLoader, unhooksList: MutableList<XC_MethodHook.Unhook> = localUnhooks) {
-        chatClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$Chat", cl)
-        userClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$User", cl)
+        chatClass = ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$Chat", "org.telegram.tlgen.TLGen_Chat")
+        userClass = ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$User", "org.telegram.tlgen.TLGen_User")
 
         if (chatClass != null) {
             chatLinkedCommunityField = ReflectionCache.getField(chatClass, "linked_community_id")
@@ -415,7 +415,7 @@ object HideCommunitiesHook {
 
         chatActivityAdapterClass = ReflectionCache.findClass("org.telegram.ui.ChatActivity\$ChatActivityAdapter", cl)
         messageObjectClass = ReflectionCache.findClass("org.telegram.messenger.MessageObject", cl)
-        communityActionClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$TL_messageActionChangeCommunity", cl)
+        communityActionClass = ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$TL_messageActionChangeCommunity", "org.telegram.tlgen.TLGen_MessageAction_messageActionChangeCommunity")
 
         messageTypeField = ReflectionCache.getField(messageObjectClass, "type")
         messageOwnerField = ReflectionCache.getField(messageObjectClass, "messageOwner")
@@ -544,7 +544,7 @@ object HideCommunitiesHook {
             val action = messageActionField?.get(owner) ?: return false
             val actionClass = communityActionClass
             if (actionClass != null) return actionClass.isInstance(action)
-            return action.javaClass.name == "org.telegram.tgnet.TLRPC\$TL_messageActionChangeCommunity"
+            return action.javaClass.name.endsWith("messageActionChangeCommunity")
         } catch (_: Throwable) {}
         return false
     }

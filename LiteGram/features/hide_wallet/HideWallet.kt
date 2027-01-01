@@ -191,7 +191,7 @@ object HideWalletHook {
             val balanceViewField = ReflectionCache.getField(profileActivityClass, "balanceView")
             val hasBalanceField = ReflectionCache.getField(profileActivityClass, "hasBalance")
             val userInfoField = ReflectionCache.getField(profileActivityClass, "userInfo")
-            val userFullClass = ReflectionCache.findClass("org.telegram.tgnet.TLRPC\$UserFull", cl)
+            val userFullClass = ReflectionCache.findFirstClass(cl, "org.telegram.tgnet.TLRPC\$UserFull", "org.telegram.tlgen.TLGen_UserFull")
             val walletCardField = if (userFullClass != null) ReflectionCache.getField(userFullClass, "wallet_card") else null
             val stash = ThreadLocal<Array<Any?>>()
 
