@@ -237,10 +237,17 @@ def _profile_settings() -> list[Any]:
     return normalize_settings_dividers(elements)
 
 
+def _settings_option_rows() -> list[tuple[str, str | None]]:
+    rows: list[tuple[str, str | None]] = list(SETTINGS_OPTION_ROWS)
+    if is_version_at_least(13, 5, 0):
+        rows.append((Keys.hide_gift_market_row, None))
+    return rows
+
+
 def _interface_settings() -> list[Any]:
     items: list[Any] = [
         Header(text=t("settings_header")),
-        *hide_group_rows("settings_menu_group", t("settings_options"), SETTINGS_OPTION_ROWS),
+        *hide_group_rows("settings_menu_group", t("settings_options"), _settings_option_rows()),
         Divider(),
         Header(text=t("drawer_options")),
         Text(

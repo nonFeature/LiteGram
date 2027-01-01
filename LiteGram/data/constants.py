@@ -134,9 +134,9 @@ class Keys:
         (hide_stars_row, None),
         (hide_business_row, None),
         (hide_send_a_gift_row, None),
-        (hide_gift_market_row, None),
         (hide_help_section, "hide_help_section"),
     )
+    # hide_gift_market_row is added on 13.5.0+ only (see ui/settings.py).
 
     # --- Labels taken from the app's own localization ---
     # Rows that mirror an app UI entry: the label is the app's string resource, shown
