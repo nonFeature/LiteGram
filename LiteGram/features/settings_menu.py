@@ -14,7 +14,7 @@ MODERN_ROW_TO_KEY = {
     19: Keys.hide_help_section,
     23: Keys.hide_help_section,
     25: Keys.hide_wallet_row,
-    29: Keys.hide_send_a_gift_row,  # gift market, 13.5.0+
+    29: Keys.hide_gift_market_row,  # gift market, 13.5.0+
 }
 WALLET_BOT_ID = 1985737506
 

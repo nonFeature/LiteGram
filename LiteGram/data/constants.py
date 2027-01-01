@@ -18,6 +18,7 @@ class Keys:
     hide_wallet_row = "hideWalletRow"
     hide_business_row = "hideBusinessRow"
     hide_send_a_gift_row = "hideSendAGiftRow"
+    hide_gift_market_row = "hideGiftMarketRow"
     hide_help_section = "hideHelpSection"
 
     # --- Wallet / Money Features Hiding ---
@@ -125,23 +126,56 @@ class Keys:
     enable_debug_logs = "enableDebugLogs"
 
     # --- Settings Option Rows (shared between ui/settings and utils/settings_utils) ---
+    # (setting key, locale text key); locale key is None when the label comes from
+    # the app itself (see APP_STRING_ROWS).
     SETTINGS_OPTION_ROWS = (
-        (hide_premium_row, "hide_premium_row"),
-        (hide_stars_row, "hide_stars_row"),
-        (hide_wallet_row, "hide_wallet_row"),
-        (hide_business_row, "hide_business_row"),
-        (hide_send_a_gift_row, "hide_send_a_gift_row"),
+        (hide_wallet_row, None),
+        (hide_premium_row, None),
+        (hide_stars_row, None),
+        (hide_business_row, None),
+        (hide_send_a_gift_row, None),
+        (hide_gift_market_row, None),
         (hide_help_section, "hide_help_section"),
+    )
+
+    # --- Labels taken from the app's own localization ---
+    # Rows that mirror an app UI entry: the label is the app's string resource, shown
+    # quoted, so it always matches the app language and is not translated by LiteGram.
+    # (setting key, string resource, English fallback for clients without the resource)
+    APP_STRING_ROWS = (
+        (hide_wallet_row, "WalletAttachMoney", "Money"),
+        (hide_premium_row, "TelegramPremium", "Telegram Premium"),
+        (hide_stars_row, "TelegramStars", "Telegram Stars"),
+        (hide_business_row, "TelegramBusiness", "Telegram Business"),
+        (hide_send_a_gift_row, "SendAGift", "Send a Gift"),
+        (hide_gift_market_row, "WalletOnchainGiftTitle", "Gift Market"),
+        (hide_action_bar_archived_stories, "OpenChannelArchiveStories", "Archived Stories"),
+        (hide_action_bar_send_gift, "SendAGift", "Send a Gift"),
+        (hide_action_bar_boost_group, "BoostingBoostGroupMenu", "Boost Group"),
+        (hide_action_bar_add_shortcut, "AddShortcut", "Add to Home screen"),
+        (hide_action_bar_report, "ReportChat", "Report"),
+        (hide_action_bar_clear_history, "ClearHistory", "Clear history"),
+        (hide_stories, "HideStories", "Hide Stories"),
+        (hide_action_bar_status, "HideActionBarStatus", "Hide Status"),
+        (feed_settings, "FeedTelegramNews", "Telegram News"),
+        (ai_features, "TelegramAIFeatures", "Telegram AI Features"),
+    )
+
+    # Locale text of these rows is a format string whose {0}, {1}... are filled with
+    # the app's own localized strings: (setting key, (resource, ...), (fallback, ...)).
+    APP_STRING_TEMPLATE_ROWS = (
+        (hide_help_section, ("SettingsHelp",), ("Help",)),
+        (hide_action_bar_live_stream, ("VoipChannelStartVoiceChat", "VoipGroupVideoChat"), ("Start Live Stream", "Video Chat")),
     )
 
     ACTION_BAR_ROWS = (
         (hide_action_bar_live_stream, "hide_action_bar_live_stream"),
-        (hide_action_bar_archived_stories, "hide_action_bar_archived_stories"),
-        (hide_action_bar_send_gift, "hide_action_bar_send_gift"),
-        (hide_action_bar_boost_group, "hide_action_bar_boost_group"),
-        (hide_action_bar_add_shortcut, "hide_action_bar_add_shortcut"),
-        (hide_action_bar_report, "hide_action_bar_report"),
-        (hide_action_bar_clear_history, "hide_action_bar_clear_history"),
+        (hide_action_bar_archived_stories, None),
+        (hide_action_bar_send_gift, None),
+        (hide_action_bar_boost_group, None),
+        (hide_action_bar_add_shortcut, None),
+        (hide_action_bar_report, None),
+        (hide_action_bar_clear_history, None),
     )
 
     # --- Keys edited via the checkbox sheets (stored as bool) ---

@@ -85,3 +85,25 @@ def t(key: str, *args) -> str:
         return f"MISSING: {key}"
 
     return result.format(*args)
+
+
+def app_string(res_name: str) -> str | None:
+    """The app's own localized text for a string resource name (e.g. WalletAttachMoney)."""
+    try:
+        LocaleController = find_class("org.telegram.messenger.LocaleController")
+        if not LocaleController:
+            return None
+        value = LocaleController.getString(res_name)
+        if value is None:
+            return None
+        value = str(value)
+        if not value or value.startswith("LOC_ERR"):
+            return None
+        return value
+    except Exception:
+        return None
+
+
+def app_text(res_name: str, fallback: str) -> str:
+    """The app's localized text for a string resource, or fallback when the app has none."""
+    return app_string(res_name) or fallback

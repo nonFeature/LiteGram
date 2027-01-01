@@ -13,7 +13,7 @@ from LiteGram.data.constants import (
     TR_URL,
     Keys,
 )
-from LiteGram.i18n.i18n import refresh_language, t
+from LiteGram.i18n.i18n import app_text, refresh_language, t
 from LiteGram.main import LiteGramPlugin
 from LiteGram.utils.dex_utils import dex_bridge
 from LiteGram.utils.extera_utils import is_version_at_least, resolve_icon
@@ -71,7 +71,7 @@ def _chat_settings() -> list[Any]:
         *(
             [
                 Text(
-                    text=t("feed_settings"),
+                    text=app_text("FeedTelegramNews", "Telegram News"),
                     link_alias=Keys.feed_settings,
                     on_click=open_extera_tab(Keys.feed_settings),
                     icon=resolve_icon("extera_outline"),
@@ -81,9 +81,15 @@ def _chat_settings() -> list[Any]:
             if is_version_at_least(13, 4, 6)
             else []
         ),
-        Text(text=t("hide_stories"), link_alias=Keys.hide_stories, on_click=open_extera_tab(Keys.hide_stories), icon=resolve_icon("extera_outline"), red=True),
         Text(
-            text=t("hide_action_bar_status"),
+            text=app_text("HideStories", "Hide Stories"),
+            link_alias=Keys.hide_stories,
+            on_click=open_extera_tab(Keys.hide_stories),
+            icon=resolve_icon("extera_outline"),
+            red=True,
+        ),
+        Text(
+            text=app_text("HideActionBarStatus", "Hide Status"),
             link_alias=Keys.hide_action_bar_status,
             on_click=open_extera_tab(Keys.hide_action_bar_status),
             icon=resolve_icon("extera_outline"),
@@ -100,8 +106,8 @@ def _chat_settings() -> list[Any]:
         Header(text=t("chat_input")),
         Switch(text=t("hide_bottom_gift_button"), key=Keys.hide_bottom_gift_button),
         Switch(text=t("hide_todo_button"), key=Keys.hide_todo_button),
-        Switch(text=t("hide_wallet"), key=Keys.hide_wallet_attach),
-        Switch(text=t("hide_send_money"), key=Keys.hide_chat_send_money),
+        Switch(text=t("hide_quoted", app_text("WalletAttachMoney", "Money")), key=Keys.hide_wallet_attach),
+        Switch(text=t("hide_quoted", app_text("WalletSendMoney", "Send Money")), key=Keys.hide_chat_send_money),
         Switch(
             text=t("hide_articles_editor"),
             key=Keys.hide_articles_editor,
@@ -123,7 +129,13 @@ def _chat_settings() -> list[Any]:
         *hide_group_rows("action_bar_group", t("action_bar"), Keys.ACTION_BAR_ROWS),
         Divider(),
         Header(text=t("other_header")),
-        Text(text=t("ai_features"), link_alias=Keys.ai_features, on_click=open_extera_tab(Keys.ai_features), icon=resolve_icon("extera_outline"), red=True),
+        Text(
+            text=app_text("TelegramAIFeatures", "Telegram AI Features"),
+            link_alias=Keys.ai_features,
+            on_click=open_extera_tab(Keys.ai_features),
+            icon=resolve_icon("extera_outline"),
+            red=True,
+        ),
     ]
 
     return normalize_settings_dividers(settings)
@@ -191,20 +203,35 @@ def _profile_settings() -> list[Any]:
         *([Switch(text=t("hide_collectible_status"), key=Keys.hide_collectible_status, subtext=t("collectible_status_info"))] if not hide_premium else []),
         Divider(),
         Header(text=t("profile_buttons")),
-        Switch(text=t("hide_profile_actions_stories_button"), key=Keys.hide_profile_actions_stories_button),
-        Switch(text=t("hide_profile_actions_gift_button"), key=Keys.hide_profile_actions_gift_button),
-        Switch(text=t("hide_profile_actions_stream_button"), key=Keys.hide_profile_actions_stream_button),
-        *([Switch(text=t("hide_profile_create_group_button"), key=Keys.hide_profile_create_group_button)] if is_version_at_least(13, 2, 2) else []),
+        Switch(text=t("hide_quoted", app_text("Story", "Story")), key=Keys.hide_profile_actions_stories_button),
+        Switch(text=t("hide_quoted", app_text("ProfileActionsGift", "Gift")), key=Keys.hide_profile_actions_gift_button),
+        Switch(
+            text=t(
+                "hide_quoted",
+                f"{app_text('ProfileActionsLiveStream', 'Live Stream')}/{app_text('ProfileActionsVoiceChat', 'Voice Chat')}",
+            ),
+            key=Keys.hide_profile_actions_stream_button,
+        ),
+        *(
+            [
+                Switch(
+                    text=t("hide_quoted", app_text("CreateGroupWith", "Create Group with %1$s").replace("%1$s", "…")),
+                    key=Keys.hide_profile_create_group_button,
+                )
+            ]
+            if is_version_at_least(13, 2, 2)
+            else []
+        ),
         Divider(),
         Header(text=t("profile_info")),
         Switch(text=t("hide_profile_music"), key=Keys.hide_profile_music),
         Switch(text=t("hide_profile_balance"), key=Keys.hide_profile_balance),
-        Switch(text=t("hide_send_money"), key=Keys.hide_profile_send_money),
+        Switch(text=t("hide_quoted", app_text("WalletSendMoney", "Send Money")), key=Keys.hide_profile_send_money),
         Switch(text=t("hide_profile_business"), key=Keys.hide_profile_business, subtext=t("profile_business_info")),
         Divider(),
         Header(text=t("profile_tabs")),
-        Switch(text=t("hide_stories_tab"), key=Keys.hide_stories_tab),
-        Switch(text=t("hide_gifts_tab"), on_change=_on_hide_gifts_tab_toggle, key=Keys.hide_gifts_tab),
+        Switch(text=t("hide_quoted", app_text("ProfileStories", "Posts")), key=Keys.hide_stories_tab),
+        Switch(text=t("hide_quoted", app_text("ProfileGifts", "Gifts")), on_change=_on_hide_gifts_tab_toggle, key=Keys.hide_gifts_tab),
     ]
 
     return normalize_settings_dividers(elements)

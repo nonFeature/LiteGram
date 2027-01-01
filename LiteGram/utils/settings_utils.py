@@ -8,7 +8,8 @@ from org.telegram.messenger import R as R_tg  # ty: ignore
 from ui.bulletin import BulletinHelper
 from ui.settings import Divider, Header, Selector as BaseSelector, Switch as BaseSwitch, Text
 
-from LiteGram.i18n.i18n import t
+from LiteGram.data.constants import Keys
+from LiteGram.i18n.i18n import app_text, t
 from LiteGram.main import LiteGramPlugin
 from LiteGram.utils.extera_utils import open_extera_setting, resolve_icon
 from LiteGram.utils.log_utils import log_debug
@@ -89,7 +90,7 @@ def _stable_row_id(key: str) -> int:
     return hash(key) & 0x7FFFFFFF
 
 
-def _hidden_count(rows: Sequence[tuple[str, str]]) -> int:
+def _hidden_count(rows: Sequence[tuple[str, str | None]]) -> int:
     plugin = LiteGramPlugin.get_instance()
     return sum(1 for key, _ in rows if bool(plugin.get_setting(key, False)))
 
@@ -109,7 +110,7 @@ def _toggle_group_expanded(group_key: str, anchor_key: str) -> None:
     _reload_settings_page(anchor_key)
 
 
-def _toggle_whole_group(rows: Sequence[tuple[str, str]]) -> None:
+def _toggle_whole_group(rows: Sequence[tuple[str, str | None]]) -> None:
     plugin = LiteGramPlugin.get_instance()
     new_state = any(not bool(plugin.get_setting(key, False)) for key, _ in rows)
     for key, _ in rows:
@@ -122,7 +123,29 @@ def _toggle_group_child(key: str) -> None:
     plugin.set_setting(key, not bool(plugin.get_setting(key, False)), reload_settings=True)
 
 
-def hide_group_rows(group_key: str, title: str, rows: Sequence[tuple[str, str]]) -> list[Any]:
+# Labels that mirror app UI entries come from the app's own localization: either the
+# quoted app string alone (APP_STRING_ROWS) or a locale format string filled with app
+# strings (APP_STRING_TEMPLATE_ROWS).
+_APP_ROW_STRINGS = {key: (res_name, fallback) for key, res_name, fallback in Keys.APP_STRING_ROWS}
+_APP_ROW_TEMPLATES = {key: (res_names, fallbacks) for key, res_names, fallbacks in Keys.APP_STRING_TEMPLATE_ROWS}
+
+
+def _settings_row_label(key: str, text_key: str | None) -> str:
+    """App's own name for a settings row when the app has one, else the bundled locale text."""
+    app_row = _APP_ROW_STRINGS.get(key)
+    if app_row is not None:
+        res_name, fallback = app_row
+        return f'"{app_text(res_name, fallback)}"'
+    template = _APP_ROW_TEMPLATES.get(key)
+    if template is not None and text_key is not None:
+        res_names, fallbacks = template
+        return t(text_key, *(app_text(res_name, fallback) for res_name, fallback in zip(res_names, fallbacks, strict=True)))
+    if text_key is None:
+        return ""
+    return t(text_key)
+
+
+def hide_group_rows(group_key: str, title: str, rows: Sequence[tuple[str, str | None]]) -> list[Any]:
     """Expandable switch group in the style of extera's own SwitchGroup
     (exteraSettings?s=md3Styles): a switch row with an "n/N" counter that
     expands into round checkboxes, one per (key, text_key).
@@ -159,7 +182,7 @@ def hide_group_rows(group_key: str, title: str, rows: Sequence[tuple[str, str]])
     if group_key in _EXPANDED_GROUPS:
         plugin = LiteGramPlugin.get_instance()
         for key, text_key in rows:
-            child_item = UItem.asRoundCheckbox(_stable_row_id(key), t(text_key))
+            child_item = UItem.asRoundCheckbox(_stable_row_id(key), _settings_row_label(key, text_key))
             child_item.setChecked(bool(plugin.get_setting(key, False)))
             child_item.pad()
 
